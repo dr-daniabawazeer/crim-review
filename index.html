@@ -76,18 +76,6 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
     <div>
       <p>مراجعة تفاعلية لمقرر علم الإجرام والعقاب، فيها أسئلة صح وخطأ واختيار من متعدد وأسئلة مقالية قصيرة مع إجاباتها النموذجية، وبطاقات مراجعة سريعة، وتحدٍّ ختامي بنقاط مضاعفة. كل وحدة ملفٌ تفتحه الطالبات وتغلقه بحكم.</p>
       <div class="panel">
-        <p class="lbl">طريقة اللعب</p>
-        <div class="seg" id="modeSeg">
-          <button aria-pressed="true" data-m="teams">منافسة بين مجموعات</button>
-          <button aria-pressed="false" data-m="solo">مراجعة فردية</button>
-        </div>
-        <div id="teamBox">
-          <p class="lbl">عدد المجموعات وأسماؤها</p>
-          <div class="seg" id="nSeg">
-            <button data-n="2" aria-pressed="false">٢</button><button data-n="3" aria-pressed="false">٣</button><button data-n="4" aria-pressed="true">٤</button>
-          </div>
-          <div class="teams" id="teamNames"></div>
-        </div>
         <p class="lbl">اختاري المحاضرة</p>
         <div class="lecs">
           <button class="lec" data-l="1"><b>المحاضرة الأولى</b><span>الوحدات ٨–١١ · ماهية العقاب، أغراض العقوبة، أنواعها، سلب الحرية</span></button>
@@ -133,7 +121,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
   </section>
   <div class="how">
     <div><b>صح وخطأ</b>عبارة من المقرر، وإن كانت خاطئة يظهر تصويبها.</div>
-    <div><b>اختيار من متعدد</b>أربعة بدائل، ولكل مجموعة «حذف إجابتين» مرة واحدة.</div>
+    <div><b>اختيار من متعدد</b>أربعة بدائل، مع تعليق قصير بعد كل إجابة.</div>
     <div><b>مقالي قصير</b>تكتب الطالبة إجابتها ثم تُعرض عناصر الإجابة النموذجية وتقيّمها الأستاذة.</div>
     <div><b>أدوات الأستاذة</b>مؤقت المحاضرة، مؤقت لكل سؤال، الأسهم للتنقل، و«M» لكتم الصوت.</div>
   </div>
@@ -252,7 +240,7 @@ textarea{width:100%;min-height:120px;font-size:16px;line-height:1.7;font-family:
         <h3>إعدادات السؤال</h3>
         <div class="tgl">مؤقت لكل سؤال <button class="sw" id="qtSw" aria-pressed="true" aria-label="مؤقت السؤال"></button></div>
         <p class="small">صح وخطأ ٢٠ ث · اختيار ٣٠ ث · مقالي ٩٠ ث</p>
-        <div class="tgl">تدوير الدور بين المجموعات <button class="sw" id="rotSw" aria-pressed="true" aria-label="تدوير الدور"></button></div>
+        <button class="sw hide" id="rotSw" aria-pressed="true" aria-label="تدوير الدور"></button>
       </div>
     </aside>
   </div>
@@ -465,8 +453,8 @@ const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let S={mode:'teams',n:4,names:['المجموعة الأولى','المجموعة الثانية','المجموعة الثالثة','المجموعة الرابعة'],scores:[0,0,0,0],turn:0,lec:1,ans:{},ff:[0,0,0,0],clock:3000,snd:true,qt:true,rot:true,solo:{pts:0,streak:0,best:0}};
-try{const s=JSON.parse(localStorage.getItem('crimRev')||'null');if(s)S=Object.assign(S,s)}catch(e){}
-const save=()=>{try{localStorage.setItem('crimRev',JSON.stringify(S))}catch(e){}};
+S.mode='solo';try{const s=JSON.parse(localStorage.getItem('crimRev')||'null');if(s)S=Object.assign(S,s)}catch(e){}
+S.mode='solo';const save=()=>{try{localStorage.setItem('crimRev',JSON.stringify(S))}catch(e){}};
 
 /* ============ الأصوات ============ */
 let ac;
@@ -488,13 +476,13 @@ function confetti(n=120){const W=cv.width=innerWidth,H=cv.height=innerHeight;if(
  cancelAnimationFrame(raf);const step=()=>{cx.clearRect(0,0,W,H);P=P.filter(p=>p.l<140);P.forEach(p=>{p.l++;p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.globalAlpha=Math.max(0,1-p.l/140);cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});if(P.length)raf=requestAnimationFrame(step);else cx.clearRect(0,0,W,H)};step()}
 
 /* ============ الشاشة الرئيسية ============ */
-function renderTeams(){$('teamNames').innerHTML=Array.from({length:S.n},(_,i)=>`<input data-i="${i}" value="${esc(S.names[i])}" aria-label="اسم المجموعة ${i+1}" style="border-color:${COLORS[i]}">`).join('');
+function renderTeams(){if(!$('teamNames'))return;$('teamNames').innerHTML=Array.from({length:S.n},(_,i)=>`<input data-i="${i}" value="${esc(S.names[i])}" aria-label="اسم المجموعة ${i+1}" style="border-color:${COLORS[i]}">`).join('');
  document.querySelectorAll('#nSeg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===S.n));
  document.querySelectorAll('#modeSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
  $('teamBox').classList.toggle('hide',S.mode!=='teams')}
-$('modeSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;SFX.click();renderTeams();save()};
-$('nSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.n=+b.dataset.n;SFX.click();renderTeams();save()};
-$('teamNames').oninput=e=>{S.names[e.target.dataset.i]=e.target.value||('المجموعة '+(+e.target.dataset.i+1));save()};
+if($('modeSeg'))$('modeSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;SFX.click();renderTeams();save()};
+if($('nSeg'))$('nSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.n=+b.dataset.n;SFX.click();renderTeams();save()};
+if($('teamNames'))$('teamNames').oninput=e=>{S.names[e.target.dataset.i]=e.target.value||('المجموعة '+(+e.target.dataset.i+1));save()};
 document.querySelectorAll('.lec').forEach(b=>b.onclick=()=>{S.lec=+b.dataset.l;SFX.gavel();save();show('vLec');renderLec()});
 
 /* ============ عرض الوحدات ============ */
@@ -583,7 +571,7 @@ function renderBoard(){const b=$('board');if(S.mode==='teams'){const tm=team();
  b.innerHTML=`<h3>النقاط</h3>${Array.from({length:S.n},(_,i)=>`<div class="score ${i===tm?'on':''}"><i style="background:${COLORS[i]}"></i><span>${esc(S.names[i])}</span><button class="adj" data-i="${i}" data-d="-1" aria-label="إنقاص نقطة">−</button><b>${AR(S.scores[i])}</b><button class="adj" data-i="${i}" data-d="1" aria-label="إضافة نقطة">+</button></div>`).join('')}<p class="small">صح وخطأ: نقطة · اختيار: نقطتان · مقالي: حتى ٣ · التحدي الختامي: مضاعفة. أزرار + و − للأستاذة.</p><div class="row"><button class="btn ghost" id="turnBtn" style="flex:1">تمرير الدور</button></div>`;
  b.querySelectorAll('.adj').forEach(x=>x.onclick=()=>{S.scores[x.dataset.i]=Math.max(0,S.scores[x.dataset.i]+ +x.dataset.d);SFX.click();save();renderBoard()});
  $('turnBtn').onclick=()=>{S.turn=(S.turn+1)%S.n;SFX.click();save();renderQ()}}
- else{b.innerHTML=`<h3>رصيدك</h3><div class="score on"><span>النقاط</span><b>${AR(S.solo.pts)}</b></div><div class="score"><span>سلسلة الإجابات الصحيحة</span><b>${AR(S.solo.streak)}</b></div><div class="score"><span>أطول سلسلة</span><b>${AR(S.solo.best)}</b></div>`}}
+ else{b.innerHTML=`<h3>النتيجة</h3><div class="score on"><span>النقاط</span><b>${AR(S.solo.pts)}</b></div><div class="score"><span>سلسلة الإجابات الصحيحة</span><b>${AR(S.solo.streak)}</b></div><div class="score"><span>أطول سلسلة</span><b>${AR(S.solo.best)}</b></div>`}}
 
 /* التحدي الختامي */
 $('finalBtn').onclick=()=>{const pool=[];units().forEach(u=>{u.tf.forEach((q,i)=>pool.push({u:u.n,type:'tf',i,q}));u.mc.forEach((q,i)=>pool.push({u:u.n,type:'mc',i,q}))});
@@ -597,7 +585,7 @@ $('finalBtn').onclick=()=>{const pool=[];units().forEach(u=>{u.tf.forEach((q,i)=
 function renderRes(){SFX.fan();confetti(220);$('resTitle').textContent=S.lec?`لوحة النتائج · المحاضرة ${S.lec===1?'الأولى':'الثانية'}`:'لوحة النتائج';
  if(S.mode==='teams'){const r=Array.from({length:S.n},(_,i)=>({i,s:S.scores[i]})).sort((a,b)=>b.s-a.s),mx=Math.max(1,r[0].s),ord=r.length>=3?[r[1],r[0],r[2],...r.slice(3)]:[r[1],r[0]].filter(Boolean),med=['الأول','الثاني','الثالث','الرابع'];
   $('podium').innerHTML=ord.map(x=>{const rank=r.indexOf(x);return `<div class="pod"><b>${esc(S.names[x.i])}</b><span>${AR(x.s)} نقطة</span><div class="blk" style="height:${70+x.s/mx*170}px;background:${COLORS[x.i]}">${rank===0?'<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8M9 18h6"/></svg>':AR(rank+1)}</div><small class="small">المركز ${med[rank]}</small></div>`}).join('')}
- else $('podium').innerHTML=`<div class="pod"><b>رصيدك</b><span>${AR(S.solo.pts)} نقطة</span><div class="blk" style="height:200px;background:var(--wine)"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8M9 18h6"/></svg></div><small class="small">أطول سلسلة: ${AR(S.solo.best)}</small></div>`;
+ else $('podium').innerHTML=`<div class="pod"><b>النتيجة</b><span>${AR(S.solo.pts)} نقطة</span><div class="blk" style="height:200px;background:var(--wine)"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8M9 18h6"/></svg></div><small class="small">أطول سلسلة: ${AR(S.solo.best)}</small></div>`;
  $('acc').innerHTML=units().map(u=>{let a=0,c=0;Object.entries(S.ans).forEach(([k,v])=>{if(k.startsWith(u.n+'-')&&v.r!=='e'){a++;if(v.r)c++}});const p=a?Math.round(c/a*100):0;return `<div class="accr"><span>الوحدة ${AR(u.n)}</span><div class="bar"><i style="width:${p}%;background:${p>=70?'var(--ok)':p>=50?'var(--sun)':'var(--bad)'}"></i></div><b>${a?AR(p)+'٪':'—'}</b></div>`}).join('')}
 $('toBoard').onclick=()=>{show('vRes');renderRes()};
 $('resBack').onclick=()=>{show('vLec');renderLec()};
