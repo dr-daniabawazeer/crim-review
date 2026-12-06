@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مراجعة علم الإجرام والعقاب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, warm, a law-faculty review session — confident, never childish.
+   IDEA: a court docket — each unit is a case file (ملف) opened, argued and closed with a verdict.
+   PICTURE: the live question bench itself, with a verdict seal stamped on every answer.
+   COLOUR and TYPE: wine #6b1d3a dominant, deep teal #17616b support, saffron #e2a400 accent; Noto Kufi titles, Plex Sans Arabic body.
+   LAYOUT: top bar + one bench; unit files as a docket grid; scoreboard beside the bench, stacked under 860px. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f6,#140b10);--card:light-dark(#ffffff,#211319);--ink:light-dark(#22141a,#f4e9ee);--mute:light-dark(#6d5a62,#bba5af);--line:light-dark(#eadfe3,#3a2530);--wine:light-dark(#6b1d3a,#d9668f);--wineD:light-dark(#4d1229,#a8486c);--teal:light-dark(#17616b,#5fc2cc);--sun:#e2a400;--ok:light-dark(#1d7a4a,#4fd18a);--bad:light-dark(#b3261e,#ff7a70);--okbg:light-dark(#e6f4ec,#12301f);--badbg:light-dark(#fbe9e7,#3a1614)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif;line-height:1.3;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(4vw,14px);background:var(--wine);color:#fff}
+.top h1{font-size:18px;flex:1 1 220px}
+.top h1 small{display:block;font:500 13px "IBM Plex Sans Arabic";opacity:.8}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.14);font-weight:600;font-size:15px;white-space:nowrap}
+.chip.clock{font-variant-numeric:tabular-nums;font-size:18px;letter-spacing:.5px}
+.chip.warn{background:var(--sun);color:#2b1800}
+.ibtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14)}
+.ibtn:hover{background:rgba(255,255,255,.26)}
+.ibtn svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<header class="top">
+  <h1>مراجعة علم الإجرام والعقاب<small>الوحدات من الثامنة إلى الخامسة عشرة · قسم القانون</small></h1>
+  <span class="chip clock" id="clock" title="زمن المحاضرة">50:00</span>
+  <button class="ibtn" id="clockBtn" aria-label="تشغيل أو إيقاف مؤقت المحاضرة"><svg viewBox="0 0 24 24"><path id="clockIco" d="M8 5v14l11-7z"/></svg></button>
+  <button class="ibtn" id="sndBtn" aria-label="الصوت"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="sndWave" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12"/></svg></button>
+  <button class="ibtn" id="homeBtn" aria-label="الرئيسية"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></button>
+</header>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,14px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
+.hero h2{font-size:clamp(30px,4.4vw,48px);color:var(--wine);line-height:1.15}
+.hero p{color:var(--mute);max-width:60ch}
+.seal{width:100%;max-width:420px;margin-inline:auto;display:block}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,26px)}
+.lbl{font-weight:700;margin:0 0 8px;font-size:15px;color:var(--teal)}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.seg button{padding:8px 18px;border-radius:12px;border:2px solid var(--line);font-weight:600}
+.seg button[aria-pressed=true]{border-color:var(--wine);background:var(--wine);color:#fff}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:18px}
+.teams input{width:100%;font-size:16px;font-family:inherit;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.lecs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.lec{text-align:start;padding:16px 18px;border-radius:16px;background:var(--wine);color:#fff;display:grid;gap:4px;transition:transform .15s}
+.lec:hover{transform:translateY(-3px)}
+.lec.t2{background:var(--teal)}.lec.t3{background:var(--card);color:var(--ink);border:2px dashed var(--line)}
+.lec b{font:800 20px "Noto Kufi Arabic"}.lec span{font-size:14px;opacity:.88}
+.how{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;font-size:15px;color:var(--mute)}
+.how div{border-inline-start:3px solid var(--sun);padding-inline-start:12px}
+.how b{color:var(--ink);display:block}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.seal{max-width:260px;order:-1}}
+</style>
+<main id="vHome" class="wrap">
+  <section class="hero">
+    <div>
+      <p>مراجعة تفاعلية لمقرر علم الإجرام والعقاب، فيها أسئلة صح وخطأ واختيار من متعدد وأسئلة مقالية قصيرة مع إجاباتها النموذجية، وبطاقات مراجعة سريعة، وتحدٍّ ختامي بنقاط مضاعفة. كل وحدة ملفٌ تفتحه الطالبات وتغلقه بحكم.</p>
+      <div class="panel">
+        <p class="lbl">طريقة اللعب</p>
+        <div class="seg" id="modeSeg">
+          <button aria-pressed="true" data-m="teams">منافسة بين مجموعات</button>
+          <button aria-pressed="false" data-m="solo">مراجعة فردية</button>
+        </div>
+        <div id="teamBox">
+          <p class="lbl">عدد المجموعات وأسماؤها</p>
+          <div class="seg" id="nSeg">
+            <button data-n="2" aria-pressed="false">٢</button><button data-n="3" aria-pressed="false">٣</button><button data-n="4" aria-pressed="true">٤</button>
+          </div>
+          <div class="teams" id="teamNames"></div>
+        </div>
+        <p class="lbl">اختاري المحاضرة</p>
+        <div class="lecs">
+          <button class="lec" data-l="1"><b>المحاضرة الأولى</b><span>الوحدات ٨–١١ · ماهية العقاب، أغراض العقوبة، أنواعها، سلب الحرية</span></button>
+          <button class="lec t2" data-l="2"><b>المحاضرة الثانية</b><span>الوحدات ١٢–١٥ · المؤسسة العقابية، السجون، الرعاية اللاحقة، التطبيقات الحديثة</span></button>
+          <button class="lec t3" data-l="0"><b>كل الوحدات</b><span>مراجعة شاملة حرة دون تقسيم</span></button>
+        </div>
+      </div>
+    </div>
+    <svg class="seal" viewBox="0 0 400 430" aria-label="ميزان العدالة" role="img">
+      <defs>
+        <radialGradient id="sg" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#a3426a"/><stop offset=".55" stop-color="#6b1d3a"/><stop offset="1" stop-color="#3d0c20"/></radialGradient>
+        <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe7a6"/><stop offset=".5" stop-color="#e8b93a"/><stop offset="1" stop-color="#b9861a"/></linearGradient>
+        <linearGradient id="gdh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c8951f"/><stop offset=".5" stop-color="#fbe7a6"/><stop offset="1" stop-color="#c8951f"/></linearGradient>
+        <linearGradient id="rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f7a85"/><stop offset="1" stop-color="#114a52"/></linearGradient>
+      </defs>
+      <ellipse cx="200" cy="352" rx="120" ry="12" fill="#000" opacity=".10"/>
+      <circle cx="200" cy="186" r="164" fill="url(#gd)"/>
+      <circle cx="200" cy="186" r="156" fill="url(#sg)"/>
+      <circle cx="200" cy="186" r="142" fill="none" stroke="#e8b93a" stroke-width="1.5" opacity=".8"/>
+      <circle cx="200" cy="186" r="134" fill="none" stroke="#e8b93a" stroke-width="2.5" stroke-dasharray="1 8" stroke-linecap="round" opacity=".9"/>
+      <g fill="#f3d27a" opacity=".9"><path d="M200 44l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/><path d="M118 70l2 5 5 .5-4 3.5 1 5-4-2.5-4 2.5 1-5-4-3.5 5-.5z"/><path d="M282 70l2 5 5 .5-4 3.5 1 5-4-2.5-4 2.5 1-5-4-3.5 5-.5z"/></g>
+      <g stroke="#f3d27a" stroke-width="1.6" fill="none" opacity=".85">
+        <path d="M108 122L80 218M108 122L136 218"/><path d="M292 122L264 218M292 122L320 218"/>
+      </g>
+      <rect x="195" y="100" width="10" height="176" rx="3" fill="url(#gdh)"/>
+      <path d="M96 124Q200 104 304 124" stroke="url(#gd)" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <circle cx="108" cy="122" r="6" fill="url(#gd)"/><circle cx="292" cy="122" r="6" fill="url(#gd)"/>
+      <circle cx="200" cy="112" r="13" fill="url(#gd)" stroke="#8a5f10" stroke-width="1.5"/>
+      <circle cx="200" cy="112" r="4.5" fill="#8a5f10"/>
+      <path d="M200 74l10 18h-20z" fill="url(#gd)"/>
+      <path d="M68 218h80q-6 30-40 30t-40-30z" fill="url(#gd)"/>
+      <path d="M252 218h80q-6 30-40 30t-40-30z" fill="url(#gd)"/>
+      <path d="M68 218h80" stroke="#fbe7a6" stroke-width="3" stroke-linecap="round"/>
+      <path d="M252 218h80" stroke="#fbe7a6" stroke-width="3" stroke-linecap="round"/>
+      <path d="M172 276h56l10 16h-76z" fill="url(#gd)"/>
+      <rect x="150" y="292" width="100" height="10" rx="3" fill="url(#gdh)"/>
+      <path d="M54 334l26-8v52l-26-8 12-18z" fill="#0d3a40"/>
+      <path d="M346 334l-26-8v52l26-8-12-18z" fill="#0d3a40"/>
+      <path d="M80 326h240v52H80z" fill="url(#rb)"/>
+      <path d="M80 326h240" stroke="#e8b93a" stroke-width="2"/><path d="M80 378h240" stroke="#e8b93a" stroke-width="2"/>
+      <text x="200" y="360" text-anchor="middle" fill="#fff" font-family="Noto Kufi Arabic,sans-serif" font-weight="700" font-size="19">العدالة <tspan fill="#e8b93a">◆</tspan> الإصلاح <tspan fill="#e8b93a">◆</tspan> التأهيل</text>
+    </svg>
+  </section>
+  <div class="how">
+    <div><b>صح وخطأ</b>عبارة من المقرر، وإن كانت خاطئة يظهر تصويبها.</div>
+    <div><b>اختيار من متعدد</b>أربعة بدائل، ولكل مجموعة «حذف إجابتين» مرة واحدة.</div>
+    <div><b>مقالي قصير</b>تكتب الطالبة إجابتها ثم تُعرض عناصر الإجابة النموذجية وتقيّمها الأستاذة.</div>
+    <div><b>أدوات الأستاذة</b>مؤقت المحاضرة، مؤقت لكل سؤال، الأسهم للتنقل، و«M» لكتم الصوت.</div>
+  </div>
+</main>
+
+<style>
+.lechead{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.lechead h2{font-size:clamp(28px,3.6vw,40px);color:var(--wine)}
+.plan{display:flex;gap:6px;margin:0 0 22px;flex-wrap:wrap}
+.ph{flex:1 1 110px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.ph b{display:block;font-size:15px}.ph span{color:var(--mute);font-variant-numeric:tabular-nums}
+.ph.now{background:var(--sun);border-color:var(--sun);color:#2b1800}.ph.now span{color:#2b1800}
+.dock{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.file{position:relative;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:6px 18px 18px 18px;padding:22px 20px 18px;display:grid;gap:8px;transition:transform .15s,box-shadow .15s}
+.file::before{content:"";position:absolute;top:-12px;inset-inline-start:0;width:42%;height:14px;background:inherit;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0}
+.file:hover{transform:translateY(-4px);box-shadow:0 14px 30px -18px rgba(107,29,58,.55)}
+.file .no{font:800 38px/1 "Noto Kufi Arabic";color:var(--wine)}
+.file h3{font-size:19px}
+.file p{margin:0;font-size:14px;color:var(--mute)}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);border-radius:9px;transition:width .4s}
+.file .st{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.stamp{position:absolute;top:14px;inset-inline-end:14px;transform:rotate(-12deg);border:2px solid var(--ok);color:var(--ok);font-weight:800;font-size:13px;padding:2px 10px;border-radius:8px}
+.final{margin-top:18px;width:100%;display:flex;gap:14px;align-items:center;justify-content:center;padding:20px;border-radius:18px;background:linear-gradient(135deg,var(--wine),var(--wineD));color:#fff;font:800 22px "Noto Kufi Arabic"}
+.final small{font:500 14px "IBM Plex Sans Arabic";opacity:.85}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{padding:10px 20px;border-radius:12px;background:var(--wine);color:#fff;font-weight:700}
+.btn.ghost{background:transparent;color:var(--wine);border:2px solid var(--wine)}
+.btn.teal{background:var(--teal)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+</style>
+<main id="vLec" class="wrap hide">
+  <div class="lechead">
+    <h2 id="lecTitle">المحاضرة الأولى</h2>
+    <div class="row"><button class="btn ghost" id="toBoard">لوحة النتائج</button><button class="btn ghost" id="resetBtn">بدء من جديد</button></div>
+  </div>
+  <div class="plan" id="plan"></div>
+  <div class="dock" id="dock"></div>
+  <button class="final" id="finalBtn">التحدي الختامي <small>١٠ أسئلة مختلطة · النقاط مضاعفة</small></button>
+</main>
+
+<style>
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{padding:8px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:15px}
+.tabs button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tabs em{font-style:normal;font-size:12px;opacity:.8;margin-inline-start:4px}
+.qcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,34px);min-height:380px;overflow:hidden}
+.qmeta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-size:14px;color:var(--mute)}
+.turn{padding:4px 12px;border-radius:999px;color:#fff;font-weight:700}
+.ring{margin-inline-start:auto;width:52px;height:52px;position:relative}
+.ring svg{width:52px;height:52px;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.qtext{font:700 clamp(20px,2.4vw,27px)/1.6 "Noto Kufi Arabic";margin:6px 0 22px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:start;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:18px;font-weight:500;transition:border-color .15s,background .15s,transform .15s}
+.opt:hover:not(:disabled){border-color:var(--teal);transform:translateX(-3px)}
+.opt .k{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--line);font-weight:800}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .k{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--bad);background:var(--badbg)}.opt.no .k{background:var(--bad);color:#fff}
+.opt.gone{opacity:.25}
+.tf{grid-template-columns:1fr 1fr}.tf .opt{justify-content:center;font:800 24px "Noto Kufi Arabic";padding:22px}
+.fb{margin-top:18px;padding:14px 18px;border-radius:14px;font-size:16px;animation:rise .35s}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}
+.fb b{display:block;font-size:17px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.shake{animation:shake .45s}@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.verdict{display:none;margin-inline-start:auto;width:72px;height:72px;margin-block:-10px;border-radius:50%;border:4px double currentColor;place-items:center;font:800 15px "Noto Kufi Arabic";transform:rotate(-14deg);opacity:0;pointer-events:none}.verdict.go,.verdict.on{display:grid}.verdict.on{opacity:.85}
+.verdict.go{animation:stamp .5s forwards}
+@keyframes stamp{0%{opacity:0;transform:rotate(-14deg) scale(2.2)}70%{opacity:.9;transform:rotate(-14deg) scale(.92)}100%{opacity:.85;transform:rotate(-14deg) scale(1)}}
+textarea{width:100%;min-height:120px;font-size:16px;line-height:1.7;font-family:inherit;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.model{margin-top:14px;padding:16px 18px;border-radius:14px;background:light-dark(#f3ecef,#2a1820);border-inline-start:4px solid var(--wine);animation:rise .35s}
+.model ol{margin:6px 0 0;padding-inline-start:22px}.model li{margin:4px 0}
+.model label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.model input{width:20px;height:20px;margin-top:6px;accent-color:var(--teal);flex:none}
+.grade{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.grade button{padding:8px 16px;border-radius:12px;border:2px solid var(--line);font-weight:700}
+.grade button:hover{border-color:var(--teal)}
+.nav{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:20px;flex-wrap:wrap}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{width:30px;height:30px;min-height:30px;border-radius:50%;background:var(--line);font-size:13px;font-weight:700}
+.dots button.cur{outline:3px solid var(--sun)}.dots button.r{background:var(--ok);color:#fff}.dots button.w{background:var(--bad);color:#fff}.dots button.e{background:var(--teal);color:#fff}
+.side{display:grid;gap:14px;position:sticky;top:84px}
+.side h3{font-size:16px;margin-bottom:8px}
+.score{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;margin-bottom:8px;background:var(--bg);border:2px solid transparent}
+.score.on{border-color:var(--sun)}
+.score i{width:14px;height:14px;border-radius:50%;flex:none}
+.score span{flex:1;font-weight:600;font-size:15px;line-height:1.4}
+.score b{font:800 22px "Noto Kufi Arabic";font-variant-numeric:tabular-nums}
+.score .adj{width:30px;height:30px;min-height:30px;border-radius:8px;background:var(--line);font-weight:800}
+.small{font-size:14px;color:var(--mute)}
+.tgl{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px}
+.sw{width:52px;height:30px;min-height:30px;border-radius:999px;background:var(--line);position:relative}
+.sw::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:inset .2s}
+.sw[aria-pressed=true]{background:var(--teal)}.sw[aria-pressed=true]::after{inset-inline-start:26px}
+.flip{perspective:1200px;cursor:pointer;min-height:280px;margin-bottom:6px}
+.fi{position:relative;min-height:280px;transition:transform .6s;transform-style:preserve-3d}
+.flip.f .fi{transform:rotateY(180deg)}
+.fa,.fbk{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;display:grid;place-items:center;text-align:center;padding:26px;font:700 clamp(19px,2.3vw,25px)/1.6 "Noto Kufi Arabic"}
+.fa{background:var(--wine);color:#fff}.fbk{background:var(--teal);color:#fff;transform:rotateY(180deg);font:500 18px/1.8 "IBM Plex Sans Arabic"}
+@media(max-width:860px){.bench{grid-template-columns:1fr}.side{position:static}}
+@media(max-width:520px){.tf{grid-template-columns:1fr}}
+</style>
+<main id="vUnit" class="wrap hide">
+  <div class="lechead">
+    <h2 id="uTitle"></h2>
+    <button class="btn ghost" id="backLec">العودة إلى الملفات</button>
+  </div>
+  <div class="bench">
+    <div>
+      <div class="tabs" id="tabs"></div>
+      <div class="qcard" id="qcard"></div>
+    </div>
+    <aside class="side">
+      <div class="panel" id="board"></div>
+      <div class="panel">
+        <h3>إعدادات السؤال</h3>
+        <div class="tgl">مؤقت لكل سؤال <button class="sw" id="qtSw" aria-pressed="true" aria-label="مؤقت السؤال"></button></div>
+        <p class="small">صح وخطأ ٢٠ ث · اختيار ٣٠ ث · مقالي ٩٠ ث</p>
+        <div class="tgl">تدوير الدور بين المجموعات <button class="sw" id="rotSw" aria-pressed="true" aria-label="تدوير الدور"></button></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<style>
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:12px;min-height:300px;margin:20px 0}
+.pod{flex:0 1 170px;display:grid;gap:8px;text-align:center}
+.pod .blk{border-radius:16px 16px 0 0;color:#fff;display:grid;place-items:center;font:800 36px "Noto Kufi Arabic";animation:grow .9s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes grow{from{transform:scaleY(0);transform-origin:bottom}}
+.pod b{font-size:18px}.pod span{font:800 26px "Noto Kufi Arabic";color:var(--wine)}
+.acc{display:grid;gap:10px;max-width:720px;margin:0 auto}
+.accr{display:grid;grid-template-columns:150px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:15px}
+.accr .bar{height:14px}
+.accr b{text-align:left;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.accr{grid-template-columns:100px minmax(0,1fr) 46px}}
+</style>
+<main id="vRes" class="wrap hide">
+  <div class="lechead"><h2 id="resTitle">لوحة النتائج</h2><div class="row"><button class="btn ghost" id="resBack">العودة إلى الملفات</button></div></div>
+  <div class="podium" id="podium"></div>
+  <div class="panel"><h3 style="margin-bottom:14px">نسبة الإجابات الصحيحة في كل وحدة</h3><div class="acc" id="acc"></div><p class="small" style="text-align:center;margin-top:12px">تُحسب من أسئلة صح وخطأ والاختيار من متعدد؛ والمقالي يُضاف إلى النقاط بتقييم الأستاذة.</p></div>
+</main>
+
+<style>
+.credit{position:fixed;inset-inline:0;bottom:0;z-index:30;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:8px 14px;background:var(--wineD);color:#fff;font-size:15px;text-align:center;border-top:3px solid var(--sun)}
+.credit b{font-family:"Noto Kufi Arabic",sans-serif;font-weight:700}
+.credit i{width:5px;height:5px;border-radius:50%;background:var(--sun);display:inline-block}
+body{padding-bottom:56px}
+@media(max-width:600px){.credit{font-size:13px;gap:6px}body{padding-bottom:72px}}
+</style>
+<footer class="credit" aria-label="حقوق الإعداد"><span>إعداد</span><b>د. دانيه عبدالله باوزير</b><i></i><span>قسم القانون</span><i></i><span>جامعة الأمير مساعد بن عبدالرحمن</span></footer>
+
+<canvas id="fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50"></canvas>
+
+<script>
+{
+/* ============ بنك الأسئلة (من نص المقرر) ============ */
+const U=[
+{n:8,t:'ماهية العقاب',d:'تعريف علم العقاب، موضوعاته، ذاتيته ومصادره، وصلته بالعلوم الجنائية',lec:1,
+tf:[
+['كان علم العقاب إلى وقت قريب مرادفاً لعلم السجون.',1,'لأن الاهتمام في المفهوم التقليدي تركّز على النظم العقابية وتنظيم السجون وعمل المسجونين.'],
+['علم العقاب جزء من التشريع الوضعي لأنه يدرس الجزاءات وفق تشريع وضعي معين.',0,'ليس جزءاً من التشريع الوضعي؛ فهو يستقرئ القواعد التي ينبغي أن تحكم اختيار الجزاء وتنفيذه.'],
+['الرأي السائد في الفقه أن علم العقاب مجرد فن وليس علماً بالمعنى الدقيق.',0,'الرأي السائد أنه علم بالمعنى الدقيق، نتيجةً لاستقلاله عن القانون الجنائي واشتماله على قواعد تحدد علاقات السببية.'],
+['تعقد مؤتمرات الأمم المتحدة لمنع الجريمة ومعاملة المسجونين منذ سنة 1955 مرة كل خمس سنوات.',1,'وهي من المصادر الأجنبية لعلم العقاب.'],
+['يغلب على أبحاث علم الإجرام الطابع التطبيقي التجريبي، وعلى أبحاث علم العقاب الطابع الوصفي.',0,'العكس: علم الإجرام يغلب عليه الطابع الوصفي، وعلم العقاب يغلب عليه الطابع التطبيقي التجريبي.'],
+['صدر في المملكة العربية السعودية قانون مستقل للتنفيذ العقابي.',0,'لم يصدر قانون مستقل، لكن قواعد التنفيذ تتضمن ضمانات وامتيازات للمحكوم عليهم.']],
+mc:[
+['العاملان اللذان ترتب عليهما تغيير النظرة التقليدية إلى علم العقاب هما:',['ظهور التدبير الاحترازي، وتبلور فكرة معاملة المحكوم عليه بغرض إصلاحه وتأهيله','إلغاء عقوبة الإعدام، وظهور السجون المفتوحة','ظهور المدرسة التقليدية، وانتشار فكرة العقد الاجتماعي','زيادة أعداد السجناء، وارتفاع تكلفة السجون'],0,'هذان العاملان وسّعا موضوعات علم العقاب وغيّرا تعريفه.'],
+['يرتكز جوهر التعريفات الحديثة لعلم العقاب على فكرة:',['المعاملة العقابية','الردع العام','التجريم','الانتقام الاجتماعي'],0,'المعاملة العقابية لا تعني بالضرورة سلب الحرية داخل مؤسسات عقابية.'],
+['يقصر علم العقاب الجانب الغالب من أبحاثه في التنفيذ على الجزاءات السالبة للحرية، ومن أسباب ذلك أنها:',['الغالبة في السياسة الجنائية الحديثة، وطول مدتها يثير مشاكل جديرة بالبحث','الأقل تكلفة على الدولة','لا تثير أي مشكلات عند التنفيذ','الأقصر مدة بين الجزاءات'],0,'الأسباب: غلبتها، وأنها المجال الطبيعي لأغراض العقاب الحديثة، وأن تنفيذها يثير مشاكل بسبب طول مدتها.'],
+['أيٌّ مما يلي يعد من المصادر الأجنبية لعلم العقاب؟',['مجموعة قواعد الحد الأدنى لمعاملة المسجونين لعام 1955','قانون تنظيم السجون الوطني','اللائحة الداخلية للسجون','قانون العقوبات والقوانين المكملة له'],0,'البقية مصادر وطنية.'],
+['تنقسم السياسة الجنائية إلى ثلاثة فروع هي:',['سياسة التجريم، وسياسة الوقاية والعقاب، والسياسة الجنائية الإجرائية','التشريع والقضاء والتنفيذ','الردع العام والردع الخاص والعدالة','الحدود والقصاص والتعزير'],0,'والسياسة الإجرائية تشمل سياسة التنفيذ العقابي.'],
+['يختلف علم العقاب عن علم الإجرام من حيث الموضوع في أن علم العقاب:',['يتناول الجريمة لبيان كيفية مكافحتها في شخص مرتكبها كي لا يعود إليها','يدرس الجريمة بوصفها ظاهرة اجتماعية ليفسّرها','يحدد صور السلوك التي تعد جرائم','ينظم إجراءات التحقيق والمحاكمة'],0,'أما علم الإجرام فيدرس الجريمة ليفسرها ويبين عواملها.']],
+es:[
+['عرّفي علم العقاب في مفهومه الحديث، واذكري موضوعاته.',['هو العلم الذي يبحث في كيفية مواجهة الظاهرة الإجرامية عن طريق اختيار وتنفيذ الجزاء المقرر للجريمة واتباع أساليب المعاملة العقابية المحققة لأغراض الجزاء','تدور أبحاثه حول ضوابط اختيار الجزاء الجنائي وكيفية تنفيذه، عقوبة كان أو تدبيراً احترازياً','يركز في التنفيذ على العقوبات والتدابير السالبة للحرية','اتسع ليشمل التدابير الاحترازية ومكملات وبدائل العقوبات السالبة للحرية والرعاية اللاحقة']],
+['وضحي مظاهر الارتباط بين علمي الإجرام والعقاب.',['وحدة الغاية بين العلمين وهي مكافحة الإجرام وإن اختلفت الوسيلة','تنفيذ الجزاء بما يحقق إصلاح المجرم يتطلب إلماماً مسبقاً بأسباب إجرامه','اتباع القواعد العلمية لعلم العقاب في اختيار الجزاء وتنفيذه أهم وسائل تعديل سلوك المحكوم عليه','فكل منهما وسيلة من وسائل الآخر ولا غنى لأحدهما عن الآخر']],
+['اشرحي ذاتية علم العقاب من نواحيها الثلاث.',['الطابع العلمي: علم بالمعنى الدقيق يحدد علاقات السببية بين الجزاءات وأغراضها','الطابع القانوني: ليس شرحاً لتشريع معين لكنه علم قانوني مستقل وليس علماً مساعداً','الطابع التجريبي: يقوم على الملاحظة والاستقراء والإحصاء والمقارنة بين النظم']]],
+fc:[['علم العقاب (التعريف التقليدي)','العلم الذي يبحث في التنظيم الداخلي للعقوبات وكيفية تنفيذها'],['ذاتية علم العقاب','طابع علمي، وطابع قانوني، وطابع تجريبي'],['المصادر الوطنية','التشريعات المنشئة للجزاء (العقوبات والإجراءات) والمتعلقة بتنفيذه (قوانين ولوائح السجون)'],['المصادر الأجنبية','تشريعات الدول الأجنبية، والمؤتمرات الدولية، وقواعد المنظمات الدولية'],['تشريع العقاب','القواعد القانونية التي تحكم تنفيذ الجزاءات بتنظيم العلاقة بين المحكوم عليه وسلطات التنفيذ']]},
+
+{n:9,t:'أغراض العقوبة وخصائصها',d:'المدارس العقابية، أغراض العقوبة في الإسلام، ومبادئ العقوبة الخمسة',lec:1,
+tf:[
+['يرى بيكاريا أن الردع العام تؤدي إليه قسوة العقوبة أكثر من يقينها وسرعة تطبيقها.',0,'قرر بيكاريا أن الردع العام يحققه الطابع اليقيني للعقوبة وسرعة تطبيقها لا قسوتها.'],
+['أسس رجال المدرسة التقليدية مذهبهم على فكرتي العقد الاجتماعي والمنفعة الاجتماعية.',1,'وفكرة العقد الاجتماعي قال بها الفيلسوف الفرنسي جان جاك روسو.'],
+['اعترفت المدرسة الوضعية بحرية الاختيار أساساً للمسؤولية الجنائية.',0,'رفضتها واعتنقت حتمية الظاهرة الإجرامية.'],
+['لا مجال لتحقيق الردع الخاص في عقوبة القصاص لأنها عقوبة استبعادية.',1,'مجال الإصلاح يكون في نطاق العقوبات التعزيرية.'],
+['يخلّ بمبدأ شخصية العقوبة ما يصيب أسرة المحكوم عليه من أضرار نتيجة تنفيذ العقوبة فيه.',0,'لا يخل به؛ فتلك آثار غير مباشرة لا تقصد لذاتها.'],
+['من عيوب المدرسة الوضعية اقتصارها على الردع الخاص وظيفةً للتدابير.',1,'وهذا يعني استبعاد العدالة والردع العام من أغراض التدابير.']],
+mc:[
+['مؤسس حركة الدفاع الاجتماعي هو الأستاذ الإيطالي:',['فيليبو جراماتيكا','مارك أنسل','شارل لوكا','فويرباخ'],0,'ثم هذّب الفرنسي مارك أنسل أفكاره تحت مسمى «الدفاع الاجتماعي الحديث».'],
+['تعرَّف العقوبة من زاوية علم العقاب بأنها:',['إيلام مقصود يوقع من أجل الجريمة ويجب أن يتناسب معها','جزاء يقرره المشرع ويوقعه القاضي على من ارتكب جريمة','تدبير يواجه الخطورة الإجرامية','وسيلة لإرضاء المجني عليه'],0,'التعريف الثاني تعريف قانوني يخص قانون العقوبات.'],
+['قامت المدرسة التقليدية الحديثة على دعامتين هما:',['العدالة المطلقة والمنفعة الاجتماعية','العقد الاجتماعي والردع الخاص','حتمية الجريمة والخطورة الإجرامية','التأهيل والدفاع الاجتماعي'],0,'وغرضا العقوبة عندها: العدالة والردع العام.'],
+['تزعّم الاتجاه المعروف بـ«المدرسة العقابية» الفرنسي:',['شارل لوكا','بنتام','روسي','جاروفالو'],0,'ورأى أنصارها أن زيادة الإجرام مصدرها فساد نظام السجون.'],
+['من النتائج المترتبة على مبدأ شرعية العقوبة:',['حظر القياس في مجال التجريم والعقاب','جواز تطبيق نص العقاب بأثر رجعي مطلقاً','صلاحية العرف مصدراً للتجريم','تفسير قواعد التجريم تفسيراً واسعاً'],0,'ومن نتائجه أيضاً قصر التجريم على السلطة التشريعية وعدم الرجعية إلا لصالح المتهم والتفسير الضيق.'],
+['عبارة الفقهاء «العقوبات موانع قبل الفعل زواجر بعده» تعبّر عن غرض:',['الردع العام','الردع الخاص','التكفير','التأهيل'],0,'الردع العام: إنذار الناس كافة بسوء عاقبة الإجرام.']],
+es:[
+['قارني بين المدرسة التقليدية والمدرسة الوضعية من حيث أساس المسؤولية وغرض الجزاء.',['التقليدية: تقوم على حرية الاختيار وفكرتي العقد الاجتماعي والمنفعة الاجتماعية','غرض العقوبة عندها الردع العام','الوضعية: تقوم على حتمية الظاهرة الإجرامية وترفض حرية الاختيار','غرض التدابير عندها مواجهة الخطورة الإجرامية (الردع الخاص) بالعلاج أو الاستئصال']],
+['بيّني أغراض العقوبة في النظام العقابي الإسلامي.',['تحقيق العدالة، وهو واضح في القصاص إذ يرضي الشعور العام والمجني عليه ويمنع الثأر','الردع العام: إنذار الناس بسوء عاقبة الإجرام، ويتجلى في تشديد العقوبات المقدرة','الردع الخاص: إصلاح المجرم، ومجاله العقوبات التعزيرية','والهدف النهائي مكافحة الجريمة وحماية المجتمع، والعقوبة كفارة للذنب']],
+['اذكري المبادئ الخمسة لخصائص العقوبة، واشرحي اثنين منها.',['شرعية العقوبة: لا عقوبة إلا بنص','قضائية العقوبة: لا تنفذ إلا بحكم من محكمة مختصة','شخصية العقوبة: لا يتجاوز أذاها المسؤول عن الجريمة','عدالة العقوبة: الضرورة والتناسب والمساواة والتفريد','احترام الكرامة البشرية']]],
+fc:[['المدرسة التقليدية','بيكاريا، فويرباخ، بنتام · العقد والمنفعة · الردع العام'],['المدرسة الوضعية','لمبروزو، فيري، جاروفالو · حتمية الجريمة · مواجهة الخطورة'],['الدفاع الاجتماعي','جراماتيكا ثم مارك أنسل · غرض واحد: تأهيل المجرم'],['أغراض العقوبة في الإسلام','تحقيق العدالة · الردع العام · الردع الخاص'],['خصائص العقوبة','الشرعية · القضائية · الشخصية · العدالة · احترام الكرامة']]},
+
+{n:10,t:'تقسيمات وأنواع العقوبة',d:'التقسيمات الأربعة، الإعدام والجلد، والعقوبات السالبة للحرية',lec:1,
+tf:[
+['في القانون المصري تكون الجريمة مخالفة إذا كان عقابها الغرامة التي لا يزيد حدها الأقصى على مائة جنيه.',1,'والجناية عقوبتها الإعدام أو السجن المؤبد أو المشدد، والجنحة الحبس أو الغرامة.'],
+['حرمان القاتل عمداً من ميراث المجني عليه مثال على العقوبة التكميلية.',0,'هو مثال على العقوبة التبعية التي تلحق تلقائياً دون ذكرها في الحكم.'],
+['الغرامة والمصادرة من العقوبات المقيدة للحرية.',0,'هي عقوبات مالية تصيب الذمة المالية للمحكوم عليه.'],
+['ألغيت عقوبة الإعدام في فرنسا بالقانون الصادر في 9 أكتوبر 1981، وصدر قانون العقوبات الجديد سنة 1992 خالياً منها.',1,'وكان التشريع السابق على الثورة يقرر الإعدام لـ115 جريمة.'],
+['تنفذ عقوبة الإعدام في التشريع المصري علناً.',0,'تنفذ داخل السجن ولا يحضرها إلا من نص القانون على حضورهم.'],
+['ألغيت عقوبة الجلد نهائياً من التشريع المصري بإلغاء المادة 43 من قانون تنظيم السجون سنة 2009.',1,'وكانت مقررة جزاءً تأديبياً على المسجونين الذكور.']],
+mc:[
+['العقوبة التي تلحق تلقائياً بعقوبة أصلية دون حاجة إلى ذكرها صراحة في حكم الإدانة هي:',['العقوبة التبعية','العقوبة التكميلية','العقوبة الأصلية','العقوبة التعزيرية'],0,'ومثالها حرمان المحكوم عليه بحد القذف من الشهادة.'],
+['من أمثلة العقوبة التكميلية الوجوبية في النظام الإسلامي:',['تغريب الزاني','حرمان القاتل من الميراث','القصاص من القاتل المتعمد','الجلد للزاني غير المحصن'],0,'ومن أمثلتها كذلك عزل المرتشي ومصادرة محل الرشوة في نظام مكافحة الرشوة السعودي.'],
+['مراقبة الشرطة والإلزام بالإقامة في مكان محدد والمنع من السفر أمثلة على العقوبات:',['المقيدة للحرية','السالبة للحرية','الماسة بالاعتبار','البدنية'],0,'تمس الحرية الشخصية بوضع قيود عليها لا بسلبها.'],
+['عقوبة القاذف في الشريعة الإسلامية:',['الجلد ثمانين جلدة','الجلد مائة جلدة','السجن سنة','الغرامة'],0,'أما الزاني غير المحصن فيجلد مائة جلدة.'],
+['أيٌّ مما يلي من حجج المؤيدين للإبقاء على عقوبة الإعدام؟',['صعوبة إيجاد بديل يؤدي دورها في السياسة الجنائية','استحالة الرجوع عنها إذا ثبتت البراءة','أن المجتمع ليس من حقه سلب حياة الفرد','أنها لا تحقق إصلاح المحكوم عليه'],0,'البدائل الثلاثة الأخرى من حجج المعارضين.'],
+['من أسباب مساوئ سلب الحرية:',['الاختلاط بين النزلاء رغم تفاوتهم في الخطورة الإجرامية','كثرة برامج التأهيل داخل السجن','قصر أوقات العمل العقابي','توافر الرعاية اللاحقة'],0,'الأسباب الأربعة: الاختلاط، والآثار النفسية للحبس الانفرادي، وضعف وسائل المعاملة، وعدم العناية بالرعاية اللاحقة.']],
+es:[
+['عددي أنواع العقوبات بالنظر إلى الحق الذي تمس به مع مثال لكل نوع.',['البدنية: تمس الحياة أو سلامة الجسم، كالقصاص والرجم والجلد','السالبة للحرية: كالسجن والحبس','المقيدة للحرية: كمراقبة الشرطة والمنع من السفر','المالية: كالغرامة والمصادرة','الماسة بالاعتبار: كنشر حكم الإدانة في الصحف']],
+['وضحي القيمة العقابية لعقوبة الجلد.',['من أهم بدائل سلب الحرية قصير المدة','تقي المحكوم عليه شر الاختلاط بالمجرمين وتجنبه فقد عمله','اقتصادية لا تتطلب نفقات كبيرة','تحقق العدالة والردع العام بتنفيذها علناً والردع الخاص بإيلامها','ممكنة التطبيق على الكافة بخلاف الغرامة مع المعسر']],
+['اذكري ثلاثاً من حجج المعارضين لعقوبة الإعدام مع الرد على كل منها.',['المجتمع لا يملك سلب الحياة ← الرد: هذا القول يلغي حق الدولة في العقاب ذاته','قاسية تؤذي الشعور العام ← الرد: الشعور العام يفزع من الجريمة أكثر من العقاب العادل','لا تحقق الإصلاح ← الرد: أغراض العقاب تشمل العدالة والردع العام','استحالة الرجوع عنها ← الرد: إحاطتها بضمانات إجرائية أكثر']]],
+fc:[['من حيث الجسامة','جنايات وجنح ومخالفات (وفي الشريعة: حدود وقصاص وتعزير)'],['من حيث الاستقلال','أصلية، وغير أصلية (تبعية وتكميلية)'],['من حيث المدة','مؤبدة ومؤقتة'],['عقوبة الإعدام في الإسلام','القتل العمد، زنا المحصن، الحرابة إذا قتل، الردة، البغي · وتعزيراً لولي الأمر'],['الجلد في الشريعة','زنا غير المحصن 100 · القذف 80 · شرب الخمر · ويجوز تعزيراً']]},
+
+{n:11,t:'توحيد العقوبات السالبة للحرية',d:'الاتجاه المؤيد للتعدد والمنادي بالتوحيد، وسلب الحرية قصير المدة',lec:1,
+tf:[
+['يعرف التشريع المصري أربعة أنواع من العقوبات السالبة للحرية.',1,'هي: السجن المؤبد، والسجن المشدد، والسجن، والحبس.'],
+['توحيد العقوبات السالبة للحرية يعني المساواة التامة في المعاملة بين المحكوم عليهم.',0,'التوحيد مقدمة لتصنيف علمي، ويبقى التفريد قائماً لكن معياره يتغير من نوع العقوبة إلى مدتها.'],
+['اعتنقت المدرسة الوضعية الإيطالية فكرة توحيد العقوبات السالبة للحرية.',1,'لأن تدابيرها تتحدد تبعاً لخطورة الجاني لا جسامة الجريمة.'],
+['حدّد المشرع بدقة المقصود بالعقوبة قصيرة المدة بأنها ما لا يتجاوز ستة أشهر.',0,'ليس المشرع من يحددها؛ واختلف الفقه: أقل من ثلاثة أشهر، أو أقل من ستة، أو لا تزيد على سنة.'],
+['عُقد مؤتمر الأمم المتحدة الثاني لمكافحة الجريمة ومعاملة المجرمين في لندن سنة 1960.',1,'وأوصى بتجنب العقوبات قصيرة المدة قدر المستطاع وإحلال بدائل محلها.']],
+mc:[
+['أنصار الاتجاه المؤيد لتعدد العقوبات السالبة للحرية يمثلون:',['الاتجاه التقليدي في السياسة العقابية','المدرسة الوضعية','حركة الدفاع الاجتماعي','الاتجاه الحديث في التشريعات'],0,'ويبررون رأيهم باعتبارات مستمدة من النظام الجنائي ومن غرض العقوبة.'],
+['في ظل توحيد العقوبات السالبة للحرية يتغير معيار التفريد من:',['نوع العقوبة إلى مدتها','مدة العقوبة إلى نوعها','شخص الجاني إلى جسامة الجريمة','القاضي إلى الإدارة العقابية'],0,'فالعقوبة الأطول مدة تكون أكثر جسامة.'],
+['من حجج أنصار تعدد العقوبات السالبة للحرية:',['أن تنوع العقوبات هو معيار تقسيم الجرائم إلى جنايات وجنح ومخالفات','أن غرض العقوبة أصبح الإصلاح والتأهيل','الحاجة إلى تصنيف علمي للمحكوم عليهم','أن المشرع الحديث يسير نحو إلغاء الأشغال الشاقة'],0,'البدائل الأخرى من حجج أنصار التوحيد.'],
+['من التشريعات التي تعترف بوحدة العقوبة السالبة للحرية:',['التشريع الإنجليزي والتشريع الهولندي','التشريع المصري','التشريع الفرنسي قبل الثورة','القانون الروماني'],0,'وكذلك بعض التشريعات العربية.'],
+['لا يحقق الحبس قصير المدة الردع العام لأن:',['قصر مدته يجعله محل استهانة الرأي العام','الرأي العام يرفض العقوبة','مدته طويلة','ينفذ خارج السجن'],0,'ودوره في الردع الخاص يقتصر على المجرم المبتدئ.'],
+['الجريمة التي قد تفرض فيها العدالة عقوبة قصيرة المدة رغم عدم خطورة مرتكبها:',['القتل الخطأ','السرقة بالإكراه','ترويج المخدرات','الإرهاب'],0,'تحدث أضراراً كبيرة دون أن تكشف عن خطورة إجرامية.']],
+es:[
+['وضحي حجج الاتجاه المنادي بتوحيد العقوبات السالبة للحرية.',['لا مبرر للتنوع بعد أن أصبح غرض العقوبة الإصلاح والتأهيل','الحاجة إلى تصنيف المحكوم عليهم على أساس علمي بفحص كل محكوم عليه','المشرع الحديث يسير نحو التوحيد: إلغاء الأشغال الشاقة، وتقريب الفوارق، وزيادة الطوائف ذات المعاملة الخاصة']],
+['عددي مساوئ العقوبة السالبة للحرية قصيرة المدة.',['لا تحقق الردع العام وتقتصر في الردع الخاص على المبتدئ','لا توفر وقتاً كافياً لبرنامج تأهيلي','تسمح باختلاط المحكوم عليه بمن هم أشد خطورة','لها آثار خطيرة على سمعته وعمله وعلاقاته الأسرية']],
+['ما الحلول المقترحة لمشكلة سلب الحرية قصير المدة؟ وما بدائله؟',['إلغاؤها حيث لا جدوى منها','تحديد نطاقها، كإلغائها في المخالفات ومنح القاضي وسائل لتفاديها','مراعاة التفريد في أساليب تنفيذها كجناح خاص منفصل','البدائل: وقف التنفيذ، الاختبار القضائي، الغرامة، العمل للمنفعة العامة، المؤسسة المفتوحة']]],
+fc:[['أنواع السالبة للحرية في مصر','السجن المؤبد · السجن المشدد · السجن · الحبس'],['توحيد العقوبات','عقوبة سالبة واحدة، تختلف جسامتها بحسب المدة'],['قصيرة المدة','لا تسمح مدتها بتطبيق برامج الإصلاح والتأهيل'],['توصيات مؤتمر لندن 1960','وقف التنفيذ، الاختبار القضائي، الغرامة، الحرية المشروطة، جناح متميز، مؤسسة مفتوحة'],['السعودية والتوحيد','الأنظمة تنص غالباً على عقوبة السجن، وهو توجه نحو التوحيد']]},
+
+{n:12,t:'دور ووظائف المؤسسة العقابية',d:'العمل العقابي وتنظيمه وتكييفه، والتعليم والتهذيب والرعاية الصحية والاجتماعية',lec:2,
+tf:[
+['كان الهدف من السجون عند نشأتها في القرن السادس عشر إلزام الكسالى والمتشردين والمتسولين بالعمل.',1,'ثم صار العمل عقوبة إضافية، ثم قيمة عقابية ذاتية في القرن العشرين.'],
+['ينبغي أن يحتل الغرض الاقتصادي للعمل العقابي المرتبة الأولى بين أغراضه.',0,'موقعه في المرتبة الثانية بعد التأهيل والتهذيب.'],
+['الاتجاه الراجح في علم العقاب الحديث يضفي على مقابل العمل العقابي صفة الأجر.',1,'وقديماً اعتبر مجرد منحة تقررها الدولة.'],
+['يشرف على التعليم في المؤسسات العقابية الوزارة المشرفة على التعليم.',0,'تشرف عليه الإدارة العقابية المركزية، مع تفضيل وجود صلة بوزارة التعليم.'],
+['يتحمل النزيل نفقات علاجه من أدوية وعمليات جراحية.',0,'لا يتحمل النزيل أي نفقات للعلاج.'],
+['تُخصم فترة تصاريح الخروج المؤقتة من مدة تنفيذ العقوبة.',1,'وتخضع لمطلق السلطة التقديرية للإدارة العقابية.']],
+mc:[
+['شروط العمل العقابي الأربعة:',['أن يكون منتجاً، ومتنوعاً، ومماثلاً للعمل الحر، وله مقابل','أن يكون شاقاً، ومجانياً، وإلزامياً، وفردياً','أن يكون يدوياً، وداخل الزنزانة، وبلا أجر، ومؤقتاً','أن يكون صناعياً فقط، ومستمراً، وتحت إشراف القاضي'],0,'المماثلة تكون في النوع والوسيلة والظروف.'],
+['النظام الذي تعهد فيه الإدارة العقابية بالنزلاء إلى مقاول خاص يتولى تشغيلهم وإعاشتهم:',['نظام المقاولة','نظام الاستغلال المباشر','نظام التوريد','نظام شبه الحرية'],0,'عيبه الخطير تجاهل غرض التأهيل لأن المقاول يهمه الربح.'],
+['النظام الوسط الذي يقدم فيه رجل الأعمال الآلات والمواد وينتج النزلاء تحت إشراف الإدارة لحسابه:',['نظام التوريد','نظام المقاولة','نظام الاستغلال المباشر','النظام الجمعي'],0,'رجال الأعمال لا يقبلونه لأنه يحرمهم من الإشراف الكامل.'],
+['أهم ما أُخذ على نظام الاستغلال المباشر:',['ارتفاع تكاليفه وتحميله الدولة أعباء مالية','تجاهله لغرض التأهيل','حرمان الإدارة من الإشراف','منافسته للمقاولين'],0,'إضافة إلى نقص الفنيين والمتخصصين للإشراف.'],
+['أيٌّ مما يلي من الأساليب العلاجية للرعاية الصحية؟',['فحص كل محكوم عليه بمجرد دخوله السجن وعلى فترات دورية','توفير وجبات متنوعة وكافية','مراعاة التهوية والإضاءة في الأجنحة','إتاحة الأنشطة الرياضية'],0,'البقية أساليب وقائية.'],
+['يؤدي جهاز تصنيف المحكوم عليهم وظيفته على مرحلتين هما:',['التشخيص والفحص، ثم توزيع المحكوم عليهم على المؤسسات','المحاكمة ثم التنفيذ','العمل ثم التعليم','الإفراج ثم الرعاية اللاحقة'],0,'الأولى يتولاها متخصصون طبيون ونفسيون واجتماعيون، والثانية إداريون ذوو خبرة.']],
+es:[
+['بيّني أغراض العمل العقابي.',['الجدل حول الغرض العقابي (الإيلام)، والراجح أن الألم يقتصر على سلب الحرية','الغرض الاقتصادي: زيادة الإنتاج وتغطية النفقات، ومكانه الثاني','الغرض الإنساني: حفظ التوازن النفسي والبدني','الغرض التهذيبي والتأهيلي: حفظ النظام وتعلم حرفة للعيش الشريف، وهو الدور الأساسي']],
+['وضحي المزايا المترتبة على اعتبار العمل حقاً للمحكوم عليه.',['حق اختيار نوع العمل، مقيداً بوظيفة التأهيل وإمكانات الإدارة','الحصول على مقابل العمل، والراجح أنه أجر','الانتفاع بالضمانات الاجتماعية كتعويض إصابات العمل وتحديد ساعاته والراحة الأسبوعية','ويقابله التزام الإدارة بتوفير العمل الملائم وعدم تركه في بطالة']],
+['اشرحي أساليب الرعاية الاجتماعية للنزيل.',['المساعدة في حل مشاكله السابقة واللاحقة لدخول السجن عبر الأخصائي الاجتماعي','تنظيم حياته الفردية بمنحه قدراً من حرية الحركة','تنظيم حياته الجماعية وعدم عزله كلياً','تنظيم اتصالاته الخارجية: الزيارات، والمراسلات، وتصاريح الخروج المؤقتة']]],
+fc:[['شروط نجاح المعاملة العقابية','جهاز تصنيف · مؤسسات متخصصة كافية · اشتراطات تشييد · كوادر كافية · مدة متبقية كافية'],['التنظيم القانوني للعمل','المقاولة · الاستغلال المباشر · التوريد'],['انتقادات العمل العقابي','صعوبة تنظيمه · منافسته للعمل الحر'],['أنواع التعليم في السجن','تعليم عام (يبدأ بمحو الأمية وإلزامي) · تعليم فني'],['التهذيب','ديني (بدأ في السجون الكنسية) · خلقي']]},
+
+{n:13,t:'التنظيم القانوني للسجون',d:'الجمعي والانفرادي والمختلط والتدريجي، والنظم القائمة على الثقة',lec:2,
+tf:[
+['يعد النظام الجمعي أقدم نظم السجون.',1,'واستمر حتى نهاية القرن الثامن عشر حين كان السجن مكاناً للتحفظ رهن المحاكمة.'],
+['بدأ النظام الانفرادي في السجون الكنسية ثم انتقل إلى السجون المدنية في القرن السادس عشر.',1,'وكان يُفرض على السجين قناع عند خروجه من زنزانته.'],
+['في النظام المختلط يطبق النظام الجمعي ليلاً والانفرادي نهاراً.',0,'العكس: الاختلاط نهاراً مع الصمت، والانفراد ليلاً.'],
+['في نظام العمل خارج السجن لا يلتزم المحكوم عليه بارتداء ملابس السجن.',0,'يلتزم بها ويخضع لنظام السجن وجزاءاته؛ أما في شبه الحرية فلا يضعها.'],
+['في نظام شبه الحرية تتسلم إدارة المؤسسة العقابية أجر المحكوم عليه.',1,'ومن التزاماته أيضاً العودة إلى السجن بعد انتهاء وقت العمل.'],
+['ازداد انتشار المؤسسات المفتوحة عقب الحرب العالمية الثانية.',1,'بسبب ارتفاع أعداد النزلاء وإنشاء معسكرات لإيوائهم نجحت في تأهيلهم.']],
+mc:[
+['تتنوع السجون بحسب علاقة المسجونين بالعالم الخارجي إلى:',['مغلقة، وشبه مفتوحة، ومفتوحة','جمعية، وانفرادية، ومختلطة','مركزية، وعمومية، ومحلية','للرجال، وللنساء، وللأحداث'],0,'أما بحسب علاقتهم ببعضهم: جمعي وانفرادي ومختلط وتدريجي.'],
+['أهم ما أُخذ على النظام المختلط:',['فرضه لقاعدة الصمت','ارتفاع تكاليفه مقارنة بالانفرادي','عدم إمكان تنظيم العمل الجماعي','العزل التام ليلاً ونهاراً'],0,'وقد عُدل عن هذه القاعدة فلم يعد للنقد قيمة كبيرة.'],
+['النظام الذي يصبح فيه سلب الحرية وسيلة لعودة المحكوم عليه على مراحل إلى الحياة الحرة:',['النظام التدريجي','النظام الجمعي','النظام الانفرادي','نظام المقاولة'],0,'ويتوقف الانتقال بين المراحل على سلوك المحكوم عليه.'],
+['أيٌّ مما يلي ليس من النظم القائمة على الثقة؟',['النظام المختلط','نظام العمل خارج السجن','نظام شبه الحرية','النظام المفتوح'],0,'النظم القائمة على الثقة ثلاثة: العمل خارج السجن، وشبه الحرية، والمفتوح.'],
+['يرد على القول بأن النظام المفتوح يساعد على الهرب بأن:',['نسبة الهرب ضئيلة جداً، والهرب يرجع إلى سوء نظام التصنيف','النظام المفتوح محاط بأسوار عالية','النزلاء يرتدون أساور إلكترونية','الهرب لا يعد جريمة'],0,'كما أن الهرب يشكل جريمة جديدة وقد ينقل النزيل إلى سجن مغلق.'],
+['ما أضافته الصورة الحديثة للنظام التدريجي:',['مراحل متوسطة (شبه مفتوح ومفتوح) ومزايا معنوية تنمي الثقة بالنفس','مزايا مادية فقط في كل مرحلة','الانتقال المفاجئ من الوسط المغلق إلى الحر','إلغاء الإفراج الشرطي'],0,'ومنها إشراك ذوي الثقة في إدارة بعض جوانب الحياة داخل المؤسسة.']],
+es:[
+['قارني بين النظام الجمعي والنظام الانفرادي من حيث المزايا والعيوب.',['الجمعي: قليل التكلفة سهل التنفيذ ويحفظ التوازن النفسي ويوافق الطبيعة البشرية','عيبه: مفسدة خلقية واجتماعية وتكوين عصابات','الانفرادي: يتفادى مساوئ الاختلاط ويتيح الندم والتفريد التلقائي ويردع المحترفين','عيبه: باهظ التكلفة، صعب مع الزحام، يخل بالتوازن البدني والنفسي']],
+['اشرحي نظام شبه الحرية وصورتيه وتقديره.',['وسط بين المغلق والمفتوح: يعمل أو يتعلم أو يتعالج خارج المؤسسة دون رقابة مستمرة ثم يعود','الصورة الأولى: مرحلة انتقالية في نظام تدريجي قبل الإفراج الشرطي','الصورة الثانية: نظام مستقل خاصة لقصيرة المدة منذ النطق بالحكم','مزاياه: قليل التكلفة ويحفظ التوازن · عيوبه: صعوبة إيجاد أرباب عمل وعدم المساواة والاتصال الضار']],
+['وضحي مجالات تطبيق النظام الانفرادي في الوقت الحاضر.',['جزاء تأديبي لمن يخرج عن النظام داخل السجن','تدبير أمن داخلي لمن يكون مصدر خطر على الغير كالمصاب بمرض معدٍ','تنفيذ العقوبات السالبة للحرية قصيرة المدة','مرحلة من مراحل النظام التدريجي']]],
+fc:[['النظام الجمعي','اختلاط ليلاً ونهاراً · الأقدم · قليل التكلفة'],['النظام الانفرادي','عزل تام · بدأ في السجون الكنسية · باهظ التكلفة'],['النظام المختلط','جمعي نهاراً مع الصمت · انفرادي ليلاً'],['النظام التدريجي','مراحل من العزل إلى الحرية حسب السلوك'],['النظم القائمة على الثقة','العمل خارج السجن · شبه الحرية · النظام المفتوح']]},
+
+{n:14,t:'مرحلة ما بعد تنفيذ العقوبة',d:'ماهية الرعاية اللاحقة، طبيعتها، الهيئات المختصة، صورها ونطاقها',lec:2,
+tf:[
+['الرعاية اللاحقة على الإفراج نوع من الشفقة والإحسان إلى المفرج عنه.',0,'هي حق للمفرج عنه والتزام على الدولة، وجزء لا يتجزأ من المعاملة العقابية.'],
+['لم تتدخل الدولة في مجال الرعاية اللاحقة حتى نهاية القرن التاسع عشر.',1,'لأن العقوبة حتى ذلك الوقت كانت إيلاماً يستهدف الردع والعدالة.'],
+['تنص المادة 80 من قواعد الأمم المتحدة النموذجية على مراعاة مستقبل المحكوم عليه بعد الإفراج منذ بداية التنفيذ العقابي.',1,'وهذا من أبرز صور الاعتراف الدولي بالرعاية اللاحقة.'],
+['يعد توفير المأوى المؤقت أهم عناصر الرعاية اللاحقة للمفرج عنه.',1,'لأن عدم توفيره يؤدي إلى التشرد وغالباً إلى العودة للإجرام.'],
+['في فرنسا تشرف على المفرج عنهم لجان يرأسها وزير الداخلية.',0,'يرأسها قاضي تطبيق العقوبات وتضم أخصائيين من النشاط الخاص.'],
+['في مصر تخطر إدارة السجن وزارة الشؤون الاجتماعية بأسماء المحكوم عليهم قبل الإفراج بمدة لا تقل عن شهرين.',1,'بموجب المادة 64 من قانون تنظيم السجون.']],
+mc:[
+['هدف الرعاية اللاحقة على الإفراج:',['استكمال التأهيل الذي بدأ داخل السجن أو تدعيم نتائجه','معاقبة المفرج عنه مرة أخرى','تقديم المساعدات للمعوزين كافة','مراقبة المفرج عنه بوليسياً فقط'],0,'فالنتائج الطيبة تضيع إذا تُرك المفرج عنه وشأنه.'],
+['قرر «أن واجب المجتمع لا ينقضي بالإفراج عن المحكوم عليه»:',['مؤتمر الأمم المتحدة الأول في جنيف سنة 1955','مؤتمر هافانا سنة 1990','مؤتمر لندن سنة 1960','مؤتمر القاهرة سنة 1964'],0,'وقرر وجود أجهزة حكومية وخاصة للإقلال من سوء الظن به.'],
+['من صور الرعاية المعنوية:',['إزالة عداء الرأي العام وسوء الظن بالمفرج عنهم','توفير المأوى المؤقت','تقديم مبلغ من المال','استخراج الأوراق الثبوتية'],0,'البقية من صور الرعاية المادية.'],
+['يتخذ المأوى في الرعاية اللاحقة صورتين هما:',['المقار الجماعية والنزل الفردية لدى الأسر','السجون المفتوحة وشبه المفتوحة','الفنادق والمستشفيات','المساجد والجمعيات'],0,'النزل الفردية تكون لدى الأسر مقابل مساعدة مادية من الدولة.'],
+['سببا قصور الرعاية اللاحقة عن شمول جميع المفرج عنهم:',['ارتفاع تكلفتها، وعدم حاجة جميع المفرج عنهم إليها','رفض المفرج عنهم لها، وعدم وجود قانون','قصر مدة العقوبات، وكثرة الجمعيات','تدخل القضاء، وضعف التعليم'],0,'فمنهم من عقوبته قصيرة، ومنهم من تتيح له ظروفه الاندماج دون مساعدة.'],
+['الجهة التي أنشأتها لائحة سنة 1408هـ في المملكة لتولي الرعاية اللاحقة:',['الإدارة العامة للمتابعة والرعاية اللاحقة التابعة لوزارة الشؤون الاجتماعية','إدارة الرعاية اللاحقة بالأمن العام','قاضي تطبيق العقوبات','الاتحاد النوعي لجمعيات رعاية المسجونين'],0,'وكانت قبلها إدارة الرعاية اللاحقة بالأمن العام وفق لائحة 1397هـ.']],
+es:[
+['بيّني الطبيعة العقابية للرعاية اللاحقة على الإفراج.',['ليست شفقة أو إحساناً بل حق للمفرج عنه والتزام على الدولة','ليست من قبيل المساعدات التي تقدمها الدولة للمعوزين','جزء لا يتجزأ من المعاملة العقابية ومرحلتها الختامية','يجب إدماجها في السياسة العقابية وتخضع لذات مبادئها']],
+['اشرحي الرعاية اللاحقة المادية وعناصرها.',['إمداد المفرج عنه بعناصر بناء حياته المادية','المأوى المؤقت وهو أهم العناصر (مقار جماعية أو نزل فردية)','الملابس اللائقة والأوراق الثبوتية ومبلغ من المال','المساعدة في الحصول على عمل، والعناية الصحية بالمرضى']],
+['وضحي صور الرعاية اللاحقة في الشريعة الإسلامية.',['سبقت الشريعة القوانين الوضعية واعتبرتها حقوقاً للمفرج عنه','حث المجتمع على تقبل المجرم بعد استيفاء عقوبته (رعاية معنوية)','تقديم الإعانة الاقتصادية للمفرج عنه','إبعاده عن البيئة التي ارتكب فيها الجريمة ليسهل اندماجه']]],
+fc:[['الرعاية اللاحقة','تدابير مادية ومعنوية لمنع انتكاس المفرج عنه وعودته للإجرام'],['طبيعتها','حق للمفرج عنه والتزام على الدولة، وجزء من المعاملة العقابية'],['صورتاها','مادية (مأوى، ملابس، مال، عمل) · معنوية (إزالة العقبات وسوء الظن)'],['مؤتمر لندن 1960','المساعدة اللاحقة جزء من التأهيل وتتجه إلى كل من يغادر السجن'],['في المملكة','لائحة 1397هـ: الأمن العام · لائحة 1408هـ: الشؤون الاجتماعية']]},
+
+{n:15,t:'التطبيقات الحديثة في علم الإجرام والعقاب',d:'الإفراج الشرطي، وقف التنفيذ، المراقبة الإلكترونية، تواصل السجين مع أسرته، وانحراف الأحداث',lec:2,
+tf:[
+['الإفراج الشرطي إفراج نهائي عن السجين قبل انقضاء مدة عقوبته.',0,'ليس نهائياً؛ هو تغيير في كيفية التنفيذ من الوسط المغلق إلى حرية مقيدة.'],
+['إذا كانت العقوبة السجن المؤبد فلا يجوز الإفراج الشرطي إلا بعد قضاء عشرين سنة على الأقل.',1,'وفي غيرها قد تكون المدة نصف العقوبة أو ثلاثة أرباعها.'],
+['للسجين حق المطالبة بالإفراج الشرطي متى توافرت شروطه.',0,'لا يوجد حق فيه؛ الإدارة العقابية تقدر الاستحقاق، ولا يجوز للسجين رفضه إذا تقرر.'],
+['في وقف التنفيذ البسيط تفرض على المحكوم عليه التزامات ورقابة.',0,'لا تفرض فيه التزامات؛ أما الوقف مع الوضع تحت الاختبار ففيه قيود وإشراف.'],
+['يشترط القانون الفرنسي استمرار رضاء الخاضع للمراقبة الإلكترونية حتى انتهاء تنفيذها.',0,'يشترط الرضاء ابتداءً فقط بحضور محاميه، ولا يتطلب استمراره.'],
+['يتيح قرار وزير الداخلية السعودي الخلوة الشرعية مرة كل شهر لمدة ثلاث ساعات لمن أمضى ثلاثة أشهر فأكثر.',1,'القرار رقم 1745 وتاريخ 17/6/1411هـ.']],
+mc:[
+['السلطة المختصة بالإفراج الشرطي في نظام السجن والتوقيف السعودي:',['وزير الداخلية','قاضي تنفيذ العقوبات','مدير عام مصلحة السجون','المحكمة الجزائية'],0,'وفق المادة 25، و«يجوز» له أن يقرره. وفي مصر مدير عام مصلحة السجون.'],
+['أيٌّ مما يلي من الالتزامات الإيجابية للمفرج عنه شرطياً؟',['الإقامة في مكان يحدده قرار الإفراج','الامتناع عن ارتياد أماكن اللهو','الامتناع عن الاتصال بالمساهمين معه في الجريمة','الامتناع عن السفر خارج البلاد'],0,'البقية التزامات سلبية.'],
+['مدة وقف التنفيذ التي يحددها القانون في الغالب:',['ثلاث سنوات أو خمس سنوات من يوم صيرورة الحكم نهائياً','ستة أشهر','سنة واحدة','عشر سنوات'],0,'إذا انقضت دون إلغاء اعتُبر الحكم كأن لم يكن.'],
+['الطريقة التي تأخذ بها فرنسا في تنفيذ المراقبة الإلكترونية:',['البث المتواصل عبر السوار الإلكتروني','القمر الصناعي','النداء الهاتفي برمز صوتي','الزيارة الدورية للشرطة'],0,'والقمر الصناعي تأخذ به الولايات المتحدة.'],
+['الحد الأقصى لمدة تنفيذ المراقبة الإلكترونية في التشريع الفرنسي:',['سنة واحدة','ستة أشهر','ثلاث سنوات','لا حد أقصى'],0,'حتى لا تتحول إلى عقوبة مؤبدة.'],
+['السن المعتبر نظاماً للحدث في المملكة العربية السعودية:',['لا يقل عن سبع سنوات ولا يتجاوز ثماني عشرة سنة','من عشر إلى خمس عشرة سنة','من الولادة حتى الحادية والعشرين','من خمس إلى ست عشرة سنة'],0,'وسن الرشد في القوانين الوضعية ثماني عشرة سنة ميلادية وقت ارتكاب الجريمة.']],
+es:[
+['عددي شروط الإفراج الشرطي.',['قضاء مدة من العقوبة داخل السجن (نصفها أو ثلاثة أرباعها، و20 سنة في المؤبد)','استفادة المحكوم عليه من المعاملة العقابية بتقارير المتخصصين','عدم وجود خطر على الأمن العام بسبب الإفراج','الوفاء بالالتزامات المالية (الغرامة والمصاريف والتعويضات) – م25 من نظام السجن والتوقيف']],
+['وضحي مصير الإفراج الشرطي.',['يتحول إلى إفراج نهائي إذا التزم المفرج عنه بالواجبات، وتنقضي الالتزامات','عند المخالفة للجهة المختصة تعديل الالتزامات زيادة أو نقصاناً','أو توقيع جزاءات إضافية مقيدة للحرية','أو إلغاؤه وإعادته للسجن لتنفيذ المتبقي (م25: يجوز لوزير الداخلية)']],
+['عرّفي المراقبة الإلكترونية، واذكري طرق تنفيذها وشروطها المادية.',['أسلوب حديث لتنفيذ العقوبة أو الحبس الاحتياطي كلياً خارج السجن بإلزام الخاضع بالإقامة في محله ساعات محددة ومراقبته عن بعد (السجن داخل المنزل)','طرقها: القمر الصناعي، والهاتف، والبث المتواصل بالسوار الإلكتروني','شروطها المادية: محل إقامة ثابت ومعروف وخط هاتفي ثابت يعمل بانتظام','تقتصر على العقوبات قصيرة المدة، ويشترط رضاء الخاضع لها']]],
+fc:[['الإفراج الشرطي','المرحلة الأخيرة في النظام التدريجي · حرية مقيدة'],['وقف التنفيذ','تعليق تنفيذ العقوبة على شرط صلاح الحال خلال مدة · بسيط أو مع الوضع تحت الاختبار'],['طرق المراقبة الإلكترونية','القمر الصناعي · الهاتف · السوار الإلكتروني'],['إجازة الخلوة الشرعية','24 ساعة بعد نصف محكومية لا تقل عن سنة · تضاعف إلى 48 ساعة'],['اليوم العائلي','وحدات سكنية يجتمع فيها السجين بأسرته من الصباح حتى المساء']]}
+];
+
+/* ============ الحالة ============ */
+const COLORS=['#6b1d3a','#17616b','#b36b00','#4a4f9c'];
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={mode:'teams',n:4,names:['المجموعة الأولى','المجموعة الثانية','المجموعة الثالثة','المجموعة الرابعة'],scores:[0,0,0,0],turn:0,lec:1,ans:{},ff:[0,0,0,0],clock:3000,snd:true,qt:true,rot:true,solo:{pts:0,streak:0,best:0}};
+try{const s=JSON.parse(localStorage.getItem('crimRev')||'null');if(s)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem('crimRev',JSON.stringify(S))}catch(e){}};
+
+/* ============ الأصوات ============ */
+let ac;
+function tone(f,d,type='sine',v=.18,when=0,slide){if(!S.snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime+when,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+const SFX={
+ click:()=>tone(660,.08,'triangle',.1),
+ ok:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.22,'triangle',.16,i*.08))},
+ bad:()=>{tone(220,.35,'sawtooth',.12,0,110);tone(160,.4,'square',.06,.05,90)},
+ tick:()=>tone(1200,.05,'square',.06),
+ flip:()=>tone(400,.15,'sine',.1,0,900),
+ gavel:()=>{tone(120,.18,'square',.22);tone(90,.25,'triangle',.2,.02)},
+ fan:()=>{[523,523,659,784,659,784,1047].forEach((f,i)=>tone(f,.28,'triangle',.15,i*.13));tone(1047,.9,'sine',.12,.95)}
+};
+
+/* ============ المؤثرات ============ */
+const cv=$('fx'),cx=cv.getContext('2d');let P=[],raf;
+function confetti(n=120){const W=cv.width=innerWidth,H=cv.height=innerHeight;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ for(let i=0;i<n;i++)P.push({x:W/2+(Math.random()-.5)*W*.4,y:H*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*13-4,r:Math.random()*6+4,c:['#6b1d3a','#17616b','#e2a400','#f6d77a','#d9668f'][i%5],a:Math.random()*6,l:0});
+ cancelAnimationFrame(raf);const step=()=>{cx.clearRect(0,0,W,H);P=P.filter(p=>p.l<140);P.forEach(p=>{p.l++;p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.globalAlpha=Math.max(0,1-p.l/140);cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});if(P.length)raf=requestAnimationFrame(step);else cx.clearRect(0,0,W,H)};step()}
+
+/* ============ الشاشة الرئيسية ============ */
+function renderTeams(){$('teamNames').innerHTML=Array.from({length:S.n},(_,i)=>`<input data-i="${i}" value="${esc(S.names[i])}" aria-label="اسم المجموعة ${i+1}" style="border-color:${COLORS[i]}">`).join('');
+ document.querySelectorAll('#nSeg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===S.n));
+ document.querySelectorAll('#modeSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
+ $('teamBox').classList.toggle('hide',S.mode!=='teams')}
+$('modeSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;SFX.click();renderTeams();save()};
+$('nSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.n=+b.dataset.n;SFX.click();renderTeams();save()};
+$('teamNames').oninput=e=>{S.names[e.target.dataset.i]=e.target.value||('المجموعة '+(+e.target.dataset.i+1));save()};
+document.querySelectorAll('.lec').forEach(b=>b.onclick=()=>{S.lec=+b.dataset.l;SFX.gavel();save();show('vLec');renderLec()});
+
+/* ============ عرض الوحدات ============ */
+const units=()=>S.lec?U.filter(u=>u.lec===S.lec):U;
+const total=u=>u.tf.length+u.mc.length+u.es.length;
+const done=u=>Object.keys(S.ans).filter(k=>k.startsWith(u.n+'-')).length;
+const PLANS={1:[['تمهيد وتوزيع المجموعات',0,5],['الوحدة ٨',5,15],['الوحدة ٩',15,25],['الوحدة ١٠',25,35],['الوحدة ١١',35,44],['التحدي الختامي',44,50]],2:[['تمهيد ومراجعة النتائج',0,5],['الوحدة ١٢',5,15],['الوحدة ١٣',15,25],['الوحدة ١٤',25,34],['الوحدة ١٥',34,44],['التحدي الختامي',44,50]]};
+function renderPlan(){const p=PLANS[S.lec];if(!p){$('plan').innerHTML='';return}const el=Math.floor((3000-S.clock)/60);
+ $('plan').innerHTML=p.map(([t,a,b])=>`<div class="ph ${el>=a&&el<b&&S.clock<3000?'now':''}"><b>${t}</b><span>${AR(a)}–${AR(b)} د</span></div>`).join('')}
+function renderLec(){$('lecTitle').textContent=S.lec===1?'المحاضرة الأولى · الوحدات ٨–١١':S.lec===2?'المحاضرة الثانية · الوحدات ١٢–١٥':'المراجعة الشاملة · الوحدات ٨–١٥';
+ renderPlan();
+ $('dock').innerHTML=units().map(u=>{const d=done(u),t=total(u);return `<button class="file" data-u="${u.n}">${d>=t?'<span class="stamp">أُغلق الملف</span>':''}<span class="no">${AR(u.n)}</span><h3>${u.t}</h3><p>${u.d}</p><div class="bar"><i style="width:${d/t*100}%"></i></div><div class="st"><span>${AR(d)} من ${AR(t)} سؤالاً</span><span>${AR(u.fc.length)} بطاقات</span></div></button>`}).join('')}
+$('dock').onclick=e=>{const b=e.target.closest('.file');if(!b)return;SFX.flip();openUnit(+b.dataset.u,'tf',0)};
+
+/* ============ منصة الأسئلة ============ */
+let cur={u:null,type:'tf',i:0,list:null,final:false},qTimer=null,qLeft=0;
+const TYPES=[['tf','صح وخطأ'],['mc','اختيار من متعدد'],['es','مقالي قصير'],['fc','بطاقات سريعة']];
+const LIM={tf:20,mc:30,es:90};
+function openUnit(n,type,i){cur={u:U.find(x=>x.n===n),type,i,final:false};show('vUnit');$('uTitle').textContent=`الوحدة ${AR(n)} · ${cur.u.t}`;renderQ()}
+function getList(){if(cur.final)return cur.list;return cur.u[cur.type].map((q,i)=>({u:cur.u.n,type:cur.type,i,q}))}
+function renderTabs(){if(cur.final){$('tabs').innerHTML='<button aria-pressed="true">التحدي الختامي · نقاط مضاعفة</button>';return}
+ $('tabs').innerHTML=TYPES.map(([k,t])=>`<button data-t="${k}" aria-pressed="${k===cur.type}">${t}<em>(${AR(cur.u[k].length)})</em></button>`).join('')}
+$('tabs').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;SFX.click();cur.type=b.dataset.t;cur.i=0;renderQ()};
+function team(){return S.mode==='teams'?S.turn%S.n:-1}
+function stopT(){clearInterval(qTimer);qTimer=null}
+function ringHTML(){return `<div class="ring" id="ring"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="22" fill="none" stroke="var(--line)" stroke-width="5"/><circle id="ringC" cx="26" cy="26" r="22" fill="none" stroke="var(--teal)" stroke-width="5" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="0"/></svg><b id="ringN"></b></div>`}
+function startT(type){stopT();if(!S.qt||!LIM[type])return;const L=LIM[type];qLeft=L;const upd=()=>{const n=$('ringN'),c=$('ringC');if(!n)return stopT();n.textContent=AR(qLeft);c.style.strokeDashoffset=138.2*(1-qLeft/L);c.style.stroke=qLeft<=5?'var(--bad)':'var(--teal)'};upd();
+ qTimer=setInterval(()=>{qLeft--;if(qLeft<=5&&qLeft>0)SFX.tick();upd();if(qLeft<=0){stopT();timeUp()}},1000)}
+function timeUp(){SFX.bad();const c=$('qcard');const it=getList()[cur.i];if(it.type==='es'){revealModel();return}
+ const correct=it.type==='tf'?(it.q[1]?'t':'f'):'0';judge(it,null,correct,true)}
+
+function renderQ(){stopT();renderTabs();renderBoard();const list=getList(),c=$('qcard');
+ if(cur.type==='fc'&&!cur.final)return renderCards();
+ const it=list[cur.i],key=`${it.u}-${it.type}-${it.i}`,prev=S.ans[key],tm=team();
+ const meta=`<div class="qmeta">${tm>=0?`<span class="turn" style="background:${COLORS[tm]}">دور ${esc(S.names[tm])}</span>`:''}<span>${cur.final?'الوحدة '+AR(it.u)+' · ':''}السؤال ${AR(cur.i+1)} من ${AR(list.length)}</span>${prev?'':ringHTML()}<span class="verdict" id="vd"></span></div>`;
+ let body='';
+ if(it.type==='tf'){body=`<p class="qtext">${it.q[0]}</p><div class="opts tf"><button class="opt" data-v="t"><span class="k">✓</span>صح</button><button class="opt" data-v="f"><span class="k">✗</span>خطأ</button></div>`}
+ else if(it.type==='mc'){const ord=shuf(key,it.q[1].length);it.ord=ord;
+  body=`<p class="qtext">${it.q[0]}</p><div class="opts">${ord.map((o,j)=>`<button class="opt" data-v="${o}"><span class="k">${'أبجد'[j]}</span>${it.q[1][o]}</button>`).join('')}</div>${tm>=0&&!prev&&!S.ff[tm]?`<div class="row" style="margin-top:12px"><button class="btn ghost" id="ffBtn">حذف إجابتين (مرة واحدة لكل مجموعة)</button></div>`:''}`}
+ else{body=`<p class="qtext">${it.q[0]}</p><textarea id="esA" placeholder="اكتبي عناصر إجابتك هنا، أو ناقشيها شفهياً مع مجموعتك…"></textarea><div class="row" style="margin-top:12px"><button class="btn teal" id="showM">عرض الإجابة النموذجية</button></div><div id="mBox"></div>`}
+ c.innerHTML=`${meta}${body}<div id="fbBox"></div><div class="nav"><button class="btn ghost" id="prevQ" ${cur.i?'':'disabled'}>السابق</button><div class="dots">${list.map((x,j)=>{const a=S.ans[`${x.u}-${x.type}-${x.i}`];return `<button data-j="${j}" class="${j===cur.i?'cur':''} ${a?a.r==='e'?'e':a.r?'r':'w':''}" aria-label="السؤال ${j+1}">${AR(j+1)}</button>`}).join('')}</div><button class="btn" id="nextQ">${cur.i<list.length-1?'التالي':cur.final?'النتائج':'القسم التالي'}</button></div>`;
+ if(prev){if(it.type==='es'){revealModel(true)}else replay(it,prev)}else startT(it.type);
+ c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(S.ans[key])return;stopT();const correct=it.type==='tf'?(it.q[1]?'t':'f'):'0';judge(it,b.dataset.v,correct,false)});
+ const ff=$('ffBtn');if(ff)ff.onclick=()=>{S.ff[tm]=1;save();SFX.flip();const wrong=[...c.querySelectorAll('.opt')].filter(b=>b.dataset.v!=='0');wrong.sort(()=>Math.random()-.5).slice(0,2).forEach(b=>{b.classList.add('gone');b.disabled=true});ff.remove()};
+ const sm=$('showM');if(sm)sm.onclick=()=>{stopT();revealModel()};
+ $('prevQ').onclick=()=>{cur.i--;SFX.click();renderQ()};
+ $('nextQ').onclick=next;
+ c.querySelector('.dots').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur.i=+b.dataset.j;SFX.click();renderQ()};
+}
+function shuf(key,n){let h=0;for(const ch of key)h=(h*31+ch.charCodeAt(0))>>>0;const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function next(){const list=getList();if(cur.i<list.length-1){cur.i++;SFX.click();renderQ();return}
+ if(cur.final){show('vRes');renderRes();return}
+ const k=TYPES.findIndex(t=>t[0]===cur.type);if(k<TYPES.length-1){cur.type=TYPES[k+1][0];cur.i=0;SFX.flip();renderQ()}else{show('vLec');renderLec()}}
+function award(p){if(S.mode==='teams'){const t=team();S.scores[t]+=p}else{S.solo.pts+=p}}
+function passTurn(){if(S.mode==='teams'&&S.rot)S.turn=(S.turn+1)%S.n}
+function judge(it,v,correct,timeout){const key=`${it.u}-${it.type}-${it.i}`,ok=v===correct,mult=cur.final?2:1;
+ S.ans[key]={r:ok?1:0,v,t:team()};
+ if(ok){award(it.type==='tf'?1*mult:2*mult);if(S.mode==='solo'){S.solo.streak++;S.solo.best=Math.max(S.solo.best,S.solo.streak)}}else if(S.mode==='solo')S.solo.streak=0;
+ passTurn();save();replay(it,S.ans[key],timeout,true);renderBoard()}
+function replay(it,a,timeout,live){const rg=$('ring');if(rg)rg.remove();const c=$('qcard'),correct=it.type==='tf'?(it.q[1]?'t':'f'):'0';
+ c.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.v===correct)b.classList.add('ok');else if(b.dataset.v===a.v)b.classList.add('no')});
+ const ok=a.r===1,exp=it.type==='tf'?it.q[2]:it.q[3];
+ const head=ok?pick(['أحسنتِ! إجابة صحيحة.','حكمٌ صائب!','ممتاز، أصبتِ.','إجابة في محلها.']):timeout?'انتهى الوقت.':pick(['ليست الإجابة الصحيحة.','تحتاج إلى مراجعة.','قاربتِ، لكنها ليست هي.']);
+ const corr=it.type==='tf'?`الصواب: <b style="display:inline">${it.q[1]?'صح':'خطأ'}</b>. `:`الإجابة: <b style="display:inline">${it.q[1][0]}</b>. `;
+ $('fbBox').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${head}</b>${ok&&it.type==='mc'?'':corr}${exp}</div>`;
+ const vd=$('vd');vd.textContent=ok?'صحيح':'خطأ';vd.style.color=ok?'var(--ok)':'var(--bad)';
+ if(live){vd.classList.add('go');if(ok){SFX.ok();confetti(cur.final?180:90)}else{SFX.bad();c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')}}else vd.classList.add('on')}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function revealModel(already){const it=getList()[cur.i],key=`${it.u}-${it.type}-${it.i}`;const rg=$('ring');if(rg)rg.remove();const sm=$('showM');if(sm)sm.remove();SFX.flip();
+ $('mBox').innerHTML=`<div class="model"><b>عناصر الإجابة النموذجية</b> <span class="small">(ضعي علامة على كل عنصر ذكرته الطالبة)</span><ol>${it.q[1].map((p,j)=>`<li><label><input type="checkbox">${p}</label></li>`).join('')}</ol></div>${S.ans[key]?`<p class="small" style="margin-top:10px">تم تقييم هذا السؤال: ${AR(S.ans[key].p)} نقطة.</p>`:`<div class="grade"><button data-p="3">إجابة وافية +٣</button><button data-p="2">إجابة جيدة +٢</button><button data-p="1">إجابة جزئية +١</button><button data-p="0">لم تُجب ٠</button></div>`}`;
+ const g=$('mBox').querySelector('.grade');if(g)g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=+b.dataset.p;S.ans[key]={r:'e',p,t:team()};award(p);passTurn();save();
+  if(p>=2){SFX.ok();confetti(p*40)}else if(p===1)SFX.click();else SFX.bad();renderBoard();
+  g.outerHTML=`<p class="small" style="margin-top:10px">أُضيفت ${AR(p)} نقطة.</p>`;
+  const d=$('qcard').querySelector(`.dots button[data-j="${cur.i}"]`);if(d)d.classList.add('e')}}
+
+/* بطاقات المراجعة */
+function renderCards(){const u=cur.u,i=Math.min(cur.i,u.fc.length-1),[f,b]=u.fc[i];
+ $('qcard').innerHTML=`<div class="qmeta"><span>بطاقة ${AR(i+1)} من ${AR(u.fc.length)} · انقري البطاقة لقلبها</span></div><div class="flip" id="flip" tabindex="0" role="button" aria-label="اقلبي البطاقة"><div class="fi"><div class="fa">${f}</div><div class="fbk">${b}</div></div></div><div class="nav"><button class="btn ghost" id="prevQ" ${i?'':'disabled'}>السابقة</button><div class="dots">${u.fc.map((_,j)=>`<button data-j="${j}" class="${j===i?'cur':''}">${AR(j+1)}</button>`).join('')}</div><button class="btn" id="nextQ">${i<u.fc.length-1?'التالية':'العودة إلى الملفات'}</button></div>`;
+ const fl=$('flip');fl.onclick=fl.onkeydown=e=>{if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();fl.classList.toggle('f');SFX.flip()};
+ $('prevQ').onclick=()=>{cur.i=i-1;SFX.click();renderCards()};
+ $('nextQ').onclick=()=>{if(i<u.fc.length-1){cur.i=i+1;SFX.click();renderCards()}else{show('vLec');renderLec()}};
+ $('qcard').querySelector('.dots').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur.i=+b.dataset.j;renderCards()}}
+
+/* لوحة النقاط */
+function renderBoard(){const b=$('board');if(S.mode==='teams'){const tm=team();
+ b.innerHTML=`<h3>النقاط</h3>${Array.from({length:S.n},(_,i)=>`<div class="score ${i===tm?'on':''}"><i style="background:${COLORS[i]}"></i><span>${esc(S.names[i])}</span><button class="adj" data-i="${i}" data-d="-1" aria-label="إنقاص نقطة">−</button><b>${AR(S.scores[i])}</b><button class="adj" data-i="${i}" data-d="1" aria-label="إضافة نقطة">+</button></div>`).join('')}<p class="small">صح وخطأ: نقطة · اختيار: نقطتان · مقالي: حتى ٣ · التحدي الختامي: مضاعفة. أزرار + و − للأستاذة.</p><div class="row"><button class="btn ghost" id="turnBtn" style="flex:1">تمرير الدور</button></div>`;
+ b.querySelectorAll('.adj').forEach(x=>x.onclick=()=>{S.scores[x.dataset.i]=Math.max(0,S.scores[x.dataset.i]+ +x.dataset.d);SFX.click();save();renderBoard()});
+ $('turnBtn').onclick=()=>{S.turn=(S.turn+1)%S.n;SFX.click();save();renderQ()}}
+ else{b.innerHTML=`<h3>رصيدك</h3><div class="score on"><span>النقاط</span><b>${AR(S.solo.pts)}</b></div><div class="score"><span>سلسلة الإجابات الصحيحة</span><b>${AR(S.solo.streak)}</b></div><div class="score"><span>أطول سلسلة</span><b>${AR(S.solo.best)}</b></div>`}}
+
+/* التحدي الختامي */
+$('finalBtn').onclick=()=>{const pool=[];units().forEach(u=>{u.tf.forEach((q,i)=>pool.push({u:u.n,type:'tf',i,q}));u.mc.forEach((q,i)=>pool.push({u:u.n,type:'mc',i,q}))});
+ const fresh=pool.filter(x=>!S.ans[`${x.u}-${x.type}-${x.i}`]),src=fresh.length>=10?fresh:pool;
+ const list=src.sort(()=>Math.random()-.5).slice(0,10);
+ cur={u:U.find(x=>x.n===list[0].u),type:'tf',i:0,final:true,list:list.map(x=>({...x,u:x.u,i:x.i}))};
+ list.forEach(x=>{const k=`${x.u}-${x.type}-${x.i}`;if(src===pool)delete S.ans[k]});
+ SFX.fan();show('vUnit');$('uTitle').textContent='التحدي الختامي';renderQ()};
+
+/* النتائج */
+function renderRes(){SFX.fan();confetti(220);$('resTitle').textContent=S.lec?`لوحة النتائج · المحاضرة ${S.lec===1?'الأولى':'الثانية'}`:'لوحة النتائج';
+ if(S.mode==='teams'){const r=Array.from({length:S.n},(_,i)=>({i,s:S.scores[i]})).sort((a,b)=>b.s-a.s),mx=Math.max(1,r[0].s),ord=r.length>=3?[r[1],r[0],r[2],...r.slice(3)]:[r[1],r[0]].filter(Boolean),med=['الأول','الثاني','الثالث','الرابع'];
+  $('podium').innerHTML=ord.map(x=>{const rank=r.indexOf(x);return `<div class="pod"><b>${esc(S.names[x.i])}</b><span>${AR(x.s)} نقطة</span><div class="blk" style="height:${70+x.s/mx*170}px;background:${COLORS[x.i]}">${rank===0?'<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8M9 18h6"/></svg>':AR(rank+1)}</div><small class="small">المركز ${med[rank]}</small></div>`}).join('')}
+ else $('podium').innerHTML=`<div class="pod"><b>رصيدك</b><span>${AR(S.solo.pts)} نقطة</span><div class="blk" style="height:200px;background:var(--wine)"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8M9 18h6"/></svg></div><small class="small">أطول سلسلة: ${AR(S.solo.best)}</small></div>`;
+ $('acc').innerHTML=units().map(u=>{let a=0,c=0;Object.entries(S.ans).forEach(([k,v])=>{if(k.startsWith(u.n+'-')&&v.r!=='e'){a++;if(v.r)c++}});const p=a?Math.round(c/a*100):0;return `<div class="accr"><span>الوحدة ${AR(u.n)}</span><div class="bar"><i style="width:${p}%;background:${p>=70?'var(--ok)':p>=50?'var(--sun)':'var(--bad)'}"></i></div><b>${a?AR(p)+'٪':'—'}</b></div>`}).join('')}
+$('toBoard').onclick=()=>{show('vRes');renderRes()};
+$('resBack').onclick=()=>{show('vLec');renderLec()};
+$('resetBtn').onclick=()=>{const b=$('resetBtn');if(b.dataset.c){S.ans={};S.scores=[0,0,0,0];S.ff=[0,0,0,0];S.turn=0;S.clock=3000;S.solo={pts:0,streak:0,best:0};save();b.textContent='بدء من جديد';delete b.dataset.c;updClock();renderLec();SFX.gavel()}else{b.dataset.c=1;b.textContent='اضغطي مرة أخرى للتأكيد';setTimeout(()=>{b.textContent='بدء من جديد';delete b.dataset.c},3000)}};
+
+/* التنقل والمؤقت */
+function show(id){stopT();['vHome','vLec','vUnit','vRes'].forEach(v=>$(v).classList.toggle('hide',v!==id));scrollTo({top:0,behavior:'smooth'})}
+$('homeBtn').onclick=()=>{SFX.click();show('vHome');renderTeams()};
+$('backLec').onclick=()=>{SFX.click();show('vLec');renderLec()};
+let cRun=null;
+function updClock(){const m=Math.floor(S.clock/60),s=S.clock%60;$('clock').textContent=AR(String(m).padStart(2,'0'))+':'+AR(String(s).padStart(2,'0'));$('clock').classList.toggle('warn',S.clock<=300);$('clockIco').setAttribute('d',cRun?'M7 5h3v14H7zM14 5h3v14h-3z':'M8 5v14l11-7z')}
+$('clockBtn').onclick=()=>{if(cRun){clearInterval(cRun);cRun=null}else{if(S.clock<=0)S.clock=3000;cRun=setInterval(()=>{S.clock--;if(S.clock%15===0)save();if(S.clock===300){SFX.gavel()}if(S.clock<=0){clearInterval(cRun);cRun=null;S.clock=0;SFX.fan()}updClock();if(!$('vLec').classList.contains('hide')&&S.clock%30===0)renderPlan()},1000)}SFX.click();updClock()};
+$('clock').ondblclick=()=>{S.clock=3000;updClock();save()};
+function updSnd(){$('sndWave').style.display=S.snd?'':'none'}
+$('sndBtn').onclick=()=>{S.snd=!S.snd;save();updSnd();SFX.click()};
+$('qtSw').onclick=()=>{S.qt=!S.qt;$('qtSw').setAttribute('aria-pressed',S.qt);save();if(!S.qt)stopT()};
+$('rotSw').onclick=()=>{S.rot=!S.rot;$('rotSw').setAttribute('aria-pressed',S.rot);save()};
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;
+ if(e.key==='m'||e.key==='M'){$('sndBtn').click()}
+ if($('vUnit').classList.contains('hide'))return;
+ if(e.key==='ArrowLeft'){const n=$('nextQ');if(n)n.click()}
+ if(e.key==='ArrowRight'){const p=$('prevQ');if(p&&!p.disabled)p.click()}});
+addEventListener('resize',()=>{cv.width=innerWidth;cv.height=innerHeight});
+
+$('qtSw').setAttribute('aria-pressed',S.qt);$('rotSw').setAttribute('aria-pressed',S.rot);
+renderTeams();updClock();updSnd();
+}
+</script>
+</body>
+</html>
